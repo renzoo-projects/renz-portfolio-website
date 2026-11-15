@@ -53,7 +53,7 @@ requires it: `Navbar` (scroll spy + mobile drawer) and `CursorFollower`.
 
 | Component | Type | Responsibility |
 | --- | --- | --- |
-| `PageFrame` | server | Fixed hairline verticals + crosshair ticks, `aria-hidden` |
+| `PageFrame` | server | Fixed hairline verticals + crosshair ticks, `aria-hidden` (one wrapper, two background layers) |
 | `Navbar` | client | Fixed top bar, scroll-spy active link, mobile drawer, résumé link |
 | `HeroSection` | server | Watermark, micro row, display headline, name, floating cards, scroll cue |
 | `AboutSection` | server | Tag pill, mixed-weight headline, narrative + fact cards |
