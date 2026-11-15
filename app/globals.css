@@ -2,6 +2,45 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  .label {
+    font-size: 11px;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-slate-400);
+  }
+  .surface {
+    background-color: #07090c;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .hairline-t {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .hairline-b {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .frame-grid {
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      transparent 1px 25%
+    );
+  }
+  .frame-ticks {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='25'%3E%3Cpath d='M12.5 8v9M8 12.5h9' stroke='rgba(255,255,255,0.18)' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 25% 25%;
+  }
 }
 
 @layer base {
