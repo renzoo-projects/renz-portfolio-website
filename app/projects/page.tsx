@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
-import { ProjectsClientShell } from "@/components/ProjectsClientShell";
+import { ProjectsArchive } from "@/components/ProjectsArchive";
 
 const title = "Projects";
 const description =
@@ -47,7 +47,7 @@ export default function Projects() {
           }),
         }}
       />
-      <ProjectsClientShell />
+      <ProjectsArchive />
     </>
   );
 }
