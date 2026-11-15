@@ -26,7 +26,7 @@ export function WorkSection() {
 
         <div className="mt-12 space-y-4">
           {featured ? (
-            <WorkCard project={featured} index={1} layout="wide" priority />
+            <WorkCard project={featured} index={1} layout="wide" />
           ) : null}
 
           <div className="grid gap-4 sm:grid-cols-2">

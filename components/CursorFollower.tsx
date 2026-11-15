@@ -8,6 +8,7 @@ export function CursorFollower() {
   useEffect(() => {
     const el = ref.current;
     if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
     const handleMouseMove = (event: MouseEvent) => {

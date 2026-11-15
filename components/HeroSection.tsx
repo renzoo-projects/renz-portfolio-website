@@ -1,9 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { ArrowUpRight, Asterisk } from "lucide-react";
 import { TagPill } from "./TagPill";
 import { featuredProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
+
+const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
 function ProjectCard() {
   const project = featuredProjects[0];
@@ -46,7 +49,7 @@ function TalkCard() {
 
       <div className="min-w-0 flex-1">
         <p className="label">Let&apos;s talk</p>
-        <p className="mt-1 truncate text-sm text-white">Renz Rendel De Arroz</p>
+        <p className="mt-1 text-sm text-white">Renz Rendel De Arroz</p>
         <p className="text-xs text-slate-400">Software Engineer</p>
       </div>
 
@@ -74,39 +77,40 @@ export function HeroSection() {
         Renz
       </span>
 
-      <div className="flex items-center justify-between">
+      <div className="fade-in flex items-center justify-between">
         <p className="label">© 2026</p>
         <TagPill>Open to work</TagPill>
       </div>
 
       <div className="flex flex-1 flex-col justify-center py-12">
-        <p className="display max-w-4xl text-[clamp(2rem,5vw,4rem)] font-semibold lg:max-w-[52%]">
+        <p
+          className="fade-in display max-w-4xl text-[clamp(2rem,5vw,4rem)] font-semibold lg:max-w-[52%]"
+          style={delay(100)}
+        >
           <span className="text-white">I build reliable systems </span>
           <span className="text-slate-500">and intuitive interfaces</span>
         </p>
+      </div>
 
-        <div className="mt-10 grid w-full max-w-sm gap-3 sm:grid-cols-2 lg:hidden">
+      <div
+        className="fade-in grid w-full max-w-sm gap-3 md:max-w-xl md:grid-cols-2 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-16 lg:w-72 lg:max-w-none lg:grid-cols-1 lg:content-start lg:gap-4 lg:pt-24"
+        style={delay(200)}
+      >
+        <div className="pointer-events-auto">
           <ProjectCard />
+        </div>
+        <div className="pointer-events-auto">
           <TalkCard />
         </div>
       </div>
 
-      <div>
-        <h1 className="display text-[clamp(3rem,11vw,8.5rem)] font-bold uppercase leading-[0.92] text-white">
+      <div className="fade-in mt-10 lg:mt-0" style={delay(300)}>
+        <h1 className="display text-[clamp(3rem,9vw,8rem)] font-bold uppercase leading-[0.92] text-white">
           Renz Rendel
           <br />
           De Arroz
         </h1>
         <p className="label mt-8 hidden justify-end lg:flex">Scroll to explore ↓</p>
-      </div>
-
-      <div className="pointer-events-none absolute inset-y-0 right-6 hidden w-72 flex-col justify-center gap-4 lg:right-16 lg:flex">
-        <div className="pointer-events-auto">
-          <ProjectCard />
-        </div>
-        <div className="pointer-events-auto">
-          <TalkCard />
-        </div>
       </div>
     </section>
   );

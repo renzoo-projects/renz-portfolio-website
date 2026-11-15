@@ -27,9 +27,6 @@
   .hairline-t {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
-  .hairline-b {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
   .frame-grid {
     background-image: repeating-linear-gradient(
       to right,
@@ -69,14 +66,6 @@
   .fade-in {
     animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: var(--delay, 0ms);
-  }
-
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: fade-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
   }
 }
 

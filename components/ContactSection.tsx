@@ -67,15 +67,18 @@ export function ContactSection() {
           reach me is a message on any of the links below.
         </p>
 
-        <ul className="mt-12 grid grid-cols-2 gap-px bg-white/10 lg:grid-cols-4">
+        <ul className="mt-12 grid grid-cols-1 border-t border-white/10 sm:grid-cols-2 lg:grid-cols-5">
           {cells.map((cell) => (
-            <li key={cell.label} className="bg-black">
+            <li
+              key={cell.label}
+              className="flex border-b border-white/10 sm:border-r"
+            >
               <a
                 href={cell.href}
                 {...(cell.external
                   ? { target: "_blank", rel: "noreferrer noopener" }
                   : {})}
-                className="group flex min-h-24 flex-col justify-between p-5 transition-colors hover:bg-white/[0.03] hover:text-sky-300"
+                className="group flex min-h-24 flex-1 flex-col justify-between p-5 transition-colors hover:bg-white/[0.03] hover:text-sky-300"
               >
                 <span className="label flex items-center justify-between gap-2">
                   {cell.label}

@@ -89,7 +89,7 @@ export function Navbar() {
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
 
-      if (event.shiftKey && document.activeElement === first) {
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === panelRef.current)) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -101,9 +101,16 @@ export function Navbar() {
     document.addEventListener("keydown", handleKeyDown);
     panelRef.current?.focus();
 
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const handleDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", handleDesktop);
+
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
+      desktop.removeEventListener("change", handleDesktop);
     };
   }, [open]);
 
