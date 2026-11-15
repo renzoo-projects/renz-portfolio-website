@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { AboutSection } from "@/components/AboutSection";
+import { ContactSection } from "@/components/ContactSection";
 import { CursorFollower } from "@/components/CursorFollower";
 import { ExperienceSection } from "@/components/ExperienceSection";
-import { ProjectsSection } from "@/components/ProjectsSection";
+import { HeroSection } from "@/components/HeroSection";
 import { Navbar } from "@/components/Navbar";
+import { PageFrame } from "@/components/PageFrame";
+import { SiteFooter } from "@/components/SiteFooter";
+import { WorkSection } from "@/components/WorkSection";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -34,7 +38,7 @@ const structuredData = {
 
 export default function Home() {
   return (
-    <div className="relative isolate min-h-screen bg-black text-white">
+    <div id="top" className="relative isolate min-h-screen bg-black text-white">
       {/* SEO */}
       <script
         type="application/ld+json"
@@ -44,21 +48,18 @@ export default function Home() {
       />
 
       <CursorFollower />
+      <PageFrame />
+      <Navbar />
 
-      <div className="grid min-h-screen lg:grid-cols-2">
+      <main id="content">
+        <HeroSection />
+        <AboutSection />
+        <ExperienceSection />
+        <WorkSection />
+        <ContactSection />
+      </main>
 
-        {/* Left Content  */}
-        <div className="lg:sticky lg:top-0 lg:h-screen">
-          <Navbar />
-        </div>
-
-        {/* Right Content  */}
-        <main id="content" className="max-w-3xl px-6 sm:px-10 lg:px-16">
-          <AboutSection />
-          <ExperienceSection />
-          <ProjectsSection />
-        </main>
-      </div>
+      <SiteFooter />
     </div>
   );
 }
