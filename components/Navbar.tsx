@@ -1,15 +1,25 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Github, Linkedin, Facebook, Instagram, ExternalLink } from "lucide-react";
+import { usePathname } from "next/navigation";
+import {
+  ArrowUpRight,
+  Facebook,
+  Github,
+  Instagram,
+  Linkedin,
+  Menu,
+  X,
+} from "lucide-react";
 import { site } from "@/lib/site";
 
 const navItems = [
   { label: "About", id: "about" },
   { label: "Experience", id: "experience" },
-  { label: "Projects", id: "projects" },
-];
+  { label: "Work", id: "work" },
+  { label: "Contact", id: "contact" },
+] as const;
 
 const socials = [
   { label: "GitHub profile", href: site.socials.github, Icon: Github },
@@ -18,15 +28,25 @@ const socials = [
   { label: "Instagram profile", href: site.socials.instagram, Icon: Instagram },
 ];
 
-const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
-
 export function Navbar() {
-  const [activeSection, setActiveSection] = useState("about");
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [activeSection, setActiveSection] = useState<string>(
+    isHome ? navItems[0].id : "work",
+  );
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!isHome) {
+      setActiveSection("work");
+      return;
+    }
+
     const handleScroll = () => {
       const marker = window.innerHeight * 0.35;
-      let nextSection = navItems[0].id;
+      let nextSection: string = navItems[0].id;
 
       for (const item of navItems) {
         const el = document.getElementById(item.id);
@@ -44,80 +64,169 @@ export function Navbar() {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
     };
-  }, []);
+  }, [isHome]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab" || !panelRef.current) return;
+
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])',
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    panelRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  const closeMenu = () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const hrefFor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 
   return (
-    <header className="flex items-center px-6 pb-4 pt-16 sm:px-10 lg:sticky lg:top-0 lg:h-screen lg:items-start lg:justify-center lg:px-16 lg:py-0">
-      <div className="w-full max-w-sm lg:w-auto">
-        {/* NAME */}
-        <div className="fade-in">
-          <h1 className="text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:pt-28 lg:text-6xl">
-            <Link href="/" className="transition-colors hover:text-sky-300">
-              Renz Rendel <br /> De Arroz
-            </Link>
-          </h1>
+    <>
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-sky-300 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-black"
+      >
+        Skip to content
+      </a>
 
-          <p className="mt-5 text-sm leading-7 text-slate-300 md:text-base">
-            I build reliable systems and intuitive interfaces that solve real problems.
-          </p>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-md">
+        <div className="flex h-16 items-center justify-between px-6 sm:px-10 lg:px-16">
+          <Link href="/" className="text-sm font-medium tracking-tight text-white">
+            Renz De Arroz <span className="text-slate-500">®</span>
+          </Link>
 
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noreferrer noopener"
-            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-sky-400/50 px-4 py-2 text-sm text-sky-300 transition-colors hover:border-sky-400 hover:bg-sky-400/10"
-          >
-            View Resume
-            <ExternalLink size={14} aria-hidden="true" />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-        </div>
+          <nav aria-label="Sections" className="hidden md:block">
+            <ul className="flex items-center gap-8">
+              {navItems.map((item) => {
+                const active = activeSection === item.id;
 
-        {/* NAV */}
-        <nav aria-label="Sections" className="fade-in mt-14 hidden lg:block" style={delay(100)}>
-          <ul className="space-y-1">
-            {navItems.map((item) => {
-              const active = activeSection === item.id;
-
-              return (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    aria-current={active ? "location" : undefined}
-                    className={`group flex items-center gap-3 py-1.5 text-sm uppercase tracking-[0.2em] transition-colors hover:text-sky-300 ${
-                      active ? "text-sky-300" : "text-slate-400"
-                    }`}
-                  >
-                    <span
-                      className={`h-px transition-all group-hover:w-10 group-hover:bg-sky-300 ${
-                        active ? "w-10 bg-sky-300" : "w-6 bg-slate-700"
+                return (
+                  <li key={item.id}>
+                    <Link
+                      href={hrefFor(item.id)}
+                      aria-current={active ? "location" : undefined}
+                      className={`label relative py-2 transition-colors ${
+                        active ? "text-sky-300" : "text-slate-400 hover:text-white"
                       }`}
-                    />
-                    {item.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+                    >
+                      {item.label}
+                      {active ? (
+                        <span className="absolute inset-x-0 -bottom-px h-px bg-sky-300" />
+                      ) : null}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-        {/* SOCIALS */}
-        <ul className="fade-in -ml-3 mt-8 flex text-slate-400 lg:mt-12" style={delay(200)}>
-          {socials.map(({ label, href, Icon }) => (
-            <li key={label}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label={label}
-                className="flex size-11 items-center justify-center transition-colors hover:text-white"
-              >
-                <Icon size={18} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </header>
+          <div className="flex items-center gap-2">
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="hidden min-h-11 items-center gap-2 rounded-full border border-sky-400/40 px-4 text-xs text-sky-300 transition-colors hover:border-sky-400 hover:bg-sky-400/10 sm:inline-flex"
+            >
+              Résumé
+              <ArrowUpRight size={14} aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+
+            <button
+              ref={triggerRef}
+              type="button"
+              onClick={() => (open ? closeMenu() : setOpen(true))}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label="Toggle menu"
+              className="flex size-11 items-center justify-center text-white transition-colors hover:text-sky-300 md:hidden"
+            >
+              {open ? (
+                <X size={20} aria-hidden="true" />
+              ) : (
+                <Menu size={20} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {open ? (
+        <div
+          id="mobile-menu"
+          ref={panelRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          tabIndex={-1}
+          className="fixed inset-0 z-40 flex flex-col justify-between bg-black/95 px-6 pb-10 pt-24 backdrop-blur-md outline-none md:hidden"
+        >
+          <ul>
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <Link
+                  href={hrefFor(item.id)}
+                  onClick={closeMenu}
+                  className="flex items-center justify-between border-b border-white/10 py-4 text-3xl font-medium tracking-tight text-white transition-colors hover:text-sky-300"
+                >
+                  {item.label}
+                  <ArrowUpRight size={20} aria-hidden="true" className="text-slate-500" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <ul className="flex items-center gap-2">
+            {socials.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={label}
+                  className="flex size-11 items-center justify-center text-slate-400 transition-colors hover:text-sky-300"
+                >
+                  <Icon size={18} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </>
   );
 }
