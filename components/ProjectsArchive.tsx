@@ -24,7 +24,7 @@ export function ProjectsArchive() {
 
             <h1 className="display mt-6 text-[clamp(2.5rem,6vw,5rem)] font-bold uppercase">
               Full archive{" "}
-              <span className="align-super font-sans text-base font-normal tracking-widest text-slate-500">
+              <span className="align-super font-sans text-base font-normal tracking-widest text-slate-400">
                 ({String(projects.length).padStart(2, "0")})
               </span>
             </h1>

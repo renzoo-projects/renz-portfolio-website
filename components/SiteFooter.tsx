@@ -13,7 +13,7 @@ export function SiteFooter() {
     <footer className="border-t border-white/10 px-6 py-10 sm:px-10 lg:px-16">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm font-medium tracking-tight text-white">
-          Renz De Arroz <span className="text-slate-500">®</span>
+          Renz De Arroz <span className="text-slate-400">®</span>
         </p>
 
         <p className="label">© 2026 · Built with Next.js</p>

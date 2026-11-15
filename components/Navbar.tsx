@@ -126,7 +126,7 @@ export function Navbar() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-md">
         <div className="flex h-16 items-center justify-between px-6 sm:px-10 lg:px-16">
           <Link href="/" className="text-sm font-medium tracking-tight text-white">
-            Renz De Arroz <span className="text-slate-500">®</span>
+            Renz De Arroz <span className="text-slate-400">®</span>
           </Link>
 
           <nav aria-label="Sections" className="hidden md:block">

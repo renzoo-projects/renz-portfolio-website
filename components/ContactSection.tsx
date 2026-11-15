@@ -82,7 +82,7 @@ export function ContactSection() {
                   <ArrowUpRight
                     size={13}
                     aria-hidden="true"
-                    className="shrink-0 text-slate-600 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300"
+                    className="shrink-0 text-slate-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300"
                   />
                 </span>
                 <span className="mt-6 line-clamp-2 text-xs break-words text-slate-300 transition-colors group-hover:text-sky-300">
