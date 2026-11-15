@@ -51,10 +51,11 @@ function TalkCard() {
       </div>
 
       <a
-        href={site.socials.linkedin}
-        target="_blank"
-        rel="noreferrer noopener"
-        aria-label="Get in touch on LinkedIn"
+        href={site.email ? `mailto:${site.email}` : site.socials.linkedin}
+        {...(site.email
+          ? {}
+          : { target: "_blank", rel: "noreferrer noopener" })}
+        aria-label="Get in touch"
         className="flex size-11 shrink-0 items-center justify-center rounded border border-white/10 text-white transition-colors hover:border-sky-400/60 hover:text-sky-300"
       >
         <ArrowUpRight size={16} aria-hidden="true" />
