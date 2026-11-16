@@ -131,65 +131,72 @@ export function Navbar() {
       </a>
 
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black">
-        <div className="flex h-16 items-center justify-between px-6 sm:px-10 lg:px-16">
-          <Link href="/" className="text-sm font-medium tracking-tight text-white">
-            Renz De Arroz <span className="text-slate-400">®</span>
-          </Link>
-
-          <nav aria-label="Sections" className="hidden md:block">
-            <ul className="flex items-center gap-8">
-              {navItems.map((item) => {
-                const active = activeSection === item.id;
-
-                return (
-                  <li key={item.id}>
-                    <Link
-                      href={hrefFor(item.id)}
-                      aria-current={active ? "location" : undefined}
-                      className={`label relative py-2 transition-colors ${
-                        active
-                          ? "text-sky-300"
-                          : "link-sweep text-slate-400 hover:text-white"
-                      }`}
-                    >
-                      {item.label}
-                      {active ? (
-                        <span className="absolute inset-x-0 -bottom-px h-px bg-sky-300" />
-                      ) : null}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="hidden min-h-11 items-center gap-2 rounded-full border border-sky-400/40 px-4 text-xs text-sky-300 transition-colors hover:border-sky-400 hover:bg-sky-400/10 sm:inline-flex"
+        <div className="px-6 sm:px-10 lg:px-16">
+          {/* Same 1152px frame as the sections; 1fr columns keep the links
+              optically centred no matter how long the name gets. */}
+          <div className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center">
+            <Link
+              href="/"
+              className="justify-self-start whitespace-nowrap text-sm font-medium tracking-tight text-white"
             >
-              Résumé
-              <ArrowUpRight size={14} aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
+              {site.name} <span className="text-slate-400">®</span>
+            </Link>
 
-            <button
-              ref={triggerRef}
-              type="button"
-              onClick={() => (open ? closeMenu() : setOpen(true))}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label="Toggle menu"
-              className="flex size-11 items-center justify-center text-white transition-colors hover:text-sky-300 md:hidden"
-            >
-              {open ? (
-                <X size={20} aria-hidden="true" />
-              ) : (
-                <Menu size={20} aria-hidden="true" />
-              )}
-            </button>
+            <nav aria-label="Sections" className="hidden justify-self-center md:block">
+              <ul className="flex items-center gap-8">
+                {navItems.map((item) => {
+                  const active = activeSection === item.id;
+
+                  return (
+                    <li key={item.id}>
+                      <Link
+                        href={hrefFor(item.id)}
+                        aria-current={active ? "location" : undefined}
+                        className={`label relative py-2 transition-colors ${
+                          active
+                            ? "text-sky-300"
+                            : "link-sweep text-slate-400 hover:text-white"
+                        }`}
+                      >
+                        {item.label}
+                        {active ? (
+                          <span className="absolute inset-x-0 -bottom-px h-px bg-sky-300" />
+                        ) : null}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <div className="flex items-center justify-self-end gap-2">
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noreferrer noopener"
+                className="hidden min-h-11 items-center gap-2 rounded-full border border-sky-400/40 px-4 text-xs text-sky-300 transition-colors hover:border-sky-400 hover:bg-sky-400/10 sm:inline-flex"
+              >
+                Résumé
+                <ArrowUpRight size={14} aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+
+              <button
+                ref={triggerRef}
+                type="button"
+                onClick={() => (open ? closeMenu() : setOpen(true))}
+                aria-expanded={open}
+                aria-controls="mobile-menu"
+                aria-label="Toggle menu"
+                className="flex size-11 items-center justify-center text-white transition-colors hover:text-sky-300 md:hidden"
+              >
+                {open ? (
+                  <X size={20} aria-hidden="true" />
+                ) : (
+                  <Menu size={20} aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
         <div

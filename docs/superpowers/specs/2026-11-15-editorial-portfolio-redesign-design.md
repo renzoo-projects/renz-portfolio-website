@@ -50,7 +50,7 @@ Success means:
 | Alternating-height process cards | `ProcessCards`: four steps at two heights (`stagger-cards`) |
 | FAQ with sticky heading | `FaqSection`: native `<details>` accordion beside the heading |
 | Light contact section with label/value grid | Dark label/value grid of real links (LinkedIn, GitHub, Facebook, Instagram, Résumé) |
-| Footer with giant wordmark | Giant `Renz®` wordmark above a black copyright bar |
+| Footer with giant wordmark | Giant two-line `RENZ RENDEL / DE ARROZ` wordmark above a black copyright bar |
 | Orange palette | Black surfaces, `sky-300`/`sky-400` accent |
 | Pricing, awards, testimonials, blog, company photos | Omitted — no real content exists for them |
 
@@ -132,7 +132,9 @@ and `Magnetic` (pointer tracking).
 ### Layout
 
 - Content gutter: `px-6 sm:px-10 lg:px-16`; max width `max-w-6xl` on every
-  section, `max-w-4xl` on prose.
+  section, `max-w-4xl` on prose. The header uses the same gutter plus
+  `mx-auto max-w-6xl`, so its logo, links and Résumé button sit on the same
+  1152px frame as the sections instead of the viewport edges.
 - The hero is `mx-auto max-w-[80rem]` so its 1152px inner width lines up with
   `PageFrame` and the other sections at every viewport, including 1920px.
 - Section rhythm: `py-20 sm:py-28`; the manifesto and image strip breathe more
@@ -154,8 +156,8 @@ and `Magnetic` (pointer tracking).
 ### 1. Nav
 
 Fixed `top-0`, `z-50`, fully opaque `bg-black`, bottom hairline — no backdrop
-blur, matching the reference's solid color band. Left: `Renz De Arroz ®`
-linking to `/`. Center (`md+`): About, Experience, Work, Contact with scroll-spy
+blur, matching the reference's solid color band. Left: `Renz Rendel De Arroz ®`
+(rendered from `site.name`) linking to `/`. Center (`md+`): About, Experience, Work, Contact with scroll-spy
 underline and a hover underline sweep. Right: `Résumé ↗` ghost button (opens
 `/resume.pdf` in a new tab) and a hamburger under `md`. A 1px `nav-progress`
 line tracks document scroll. Drawer: fixed full-screen opaque panel, links +
@@ -183,7 +185,9 @@ returned to the trigger. Skip link to `#content` precedes the nav.
 
 ### 3. Image strip
 
-Full-bleed, `border-t`, `overflow-x: auto` with hidden scrollbars. Five
+Full-bleed, `border-t`, `overflow-x: auto` with hidden scrollbars. `overscroll-behavior-x: contain` is scoped to `(hover: none)` only: on pointer
+devices it makes the strip latch trackpad gestures and drop their vertical
+delta, freezing the page while the pointer crosses the strip. Five
 featured project screenshots at `clamp(13rem, 24vw, 26rem)`, every second card
 dropped 2.5rem. Each card links to `/projects#slug` and carries a label row of
 `✳ TITLE ... /TAG`. The track translates as the section crosses the viewport
@@ -268,9 +272,10 @@ order: Email (only when set), GitHub, LinkedIn, Facebook, Instagram, Résumé.
 ### 13. Footer
 
 Hairline top. Statement column, then `NAVIGATION` and `ELSEWHERE` link columns
-(both work from `/` and `/projects`). Giant `Renz®` wordmark clipped at the
-bottom edge, then a black bar with `© 2026 · Built with Next.js`, social icons
-with `aria-label`s, and `Back to top ↑`.
+(both work from `/` and `/projects`). Giant two-line `RENZ RENDEL / DE ARROZ`
+wordmark clipped at the bottom edge, then a black bar with
+`© 2026 · Built with Next.js`, social icons with `aria-label`s, and
+`Back to top ↑`.
 
 ### 14. `/projects` archive
 

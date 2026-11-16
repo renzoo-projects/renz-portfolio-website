@@ -95,16 +95,26 @@
   .strip-scroll {
     overflow-x: auto;
     overflow-y: hidden;
-    overscroll-behavior-x: contain;
     scrollbar-width: none;
   }
   .strip-scroll::-webkit-scrollbar {
     display: none;
   }
+  /* No `overscroll-behavior-x: contain` on pointer devices: a trackpad gesture
+     with any horizontal component latches onto this scroller, and the leftover
+     vertical delta is dropped instead of chaining to the page — the page
+     freezes while the pointer crosses the strip. Touch keeps the containment
+     (a horizontal swipe must not trigger history navigation); its vertical pan
+     still chains to the page. */
+  @media (hover: none) {
+    .strip-scroll {
+      overscroll-behavior-x: contain;
+    }
+  }
   .wordmark-clip {
     display: block;
-    font-size: clamp(3.5rem, 23vw, 19rem);
-    line-height: 0.76;
+    font-size: clamp(2.5rem, 11vw, 10rem);
+    line-height: 0.8;
     letter-spacing: -0.055em;
   }
   @media (min-width: 1024px) {

@@ -99,10 +99,9 @@ export function SiteFooter() {
 
         <div className="mt-12 select-none overflow-hidden" aria-hidden="true">
           <span className="wordmark-clip display translate-y-[0.07em] font-bold uppercase text-white">
-            Renz
-            <span className="ml-[0.04em] align-super text-[0.26em] tracking-normal text-slate-500">
-              ®
-            </span>
+            Renz Rendel
+            <br />
+            De Arroz
           </span>
         </div>
       </div>
