@@ -23,7 +23,7 @@ function ProjectCard() {
         priority
         placeholder="blur"
         sizes="(min-width: 1024px) 18rem, 100vw"
-        className="aspect-[4/3] w-full object-cover"
+        className="h-auto w-full"
       />
       <div className="mt-3 flex items-center gap-1.5">
         <Asterisk size={11} aria-hidden="true" className="text-sky-300" />

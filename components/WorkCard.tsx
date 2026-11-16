@@ -31,7 +31,7 @@ export function WorkCard({
               ? "(min-width: 1024px) 72rem, 100vw"
               : "(min-width: 1024px) 36rem, 100vw"
           }
-          className={`w-full object-cover ${wide ? "aspect-[21/9]" : "aspect-[16/10]"}`}
+          className="h-auto w-full"
         />
         <span
           aria-hidden="true"

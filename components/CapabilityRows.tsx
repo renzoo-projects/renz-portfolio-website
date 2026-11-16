@@ -97,7 +97,7 @@ export function CapabilityRows() {
                       alt={`${capability.project.title} screenshot`}
                       placeholder="blur"
                       sizes="(min-width: 1024px) 30rem, 100vw"
-                      className="aspect-[16/10] w-full object-cover"
+                      className="h-auto w-full"
                     />
                   </div>
                 </article>

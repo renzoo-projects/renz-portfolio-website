@@ -8,9 +8,23 @@ import { featuredProjects, projects } from "@/lib/projects";
 
 const index = (i: number) => ({ "--i": i }) as CSSProperties;
 
-export function WorkSection() {
-  const [featured, ...rest] = featuredProjects;
+const featuredClient = featuredProjects.filter(
+  (project) => project.category === "client",
+);
+const featuredPersonal = featuredProjects.filter(
+  (project) => project.category === "personal",
+);
 
+function GroupHeading({ label, count }: { label: string; count: number }) {
+  return (
+    <div className="reveal-item flex items-baseline justify-between border-b border-white/10 pb-3">
+      <h3 className="label text-white">{label}</h3>
+      <span className="label">({String(count).padStart(2, "0")})</span>
+    </div>
+  );
+}
+
+export function WorkSection() {
   return (
     <section
       id="work"
@@ -28,23 +42,44 @@ export function WorkSection() {
           }
         />
 
-        <Reveal variant="group" className="mt-12 space-y-4">
-          {featured ? (
-            <div className="reveal-item" style={index(0)}>
-              <WorkCard project={featured} index={1} layout="wide" />
-            </div>
-          ) : null}
+        <Reveal variant="group" className="mt-12 space-y-12">
+          <div>
+            <GroupHeading label="Client projects" count={featuredClient.length} />
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {rest.map((project, i) => (
-              <div
-                key={project.slug}
-                className="reveal-item"
-                style={index(i + 1)}
-              >
-                <WorkCard project={project} index={i + 2} layout="grid" />
-              </div>
-            ))}
+            <div className="mt-5 space-y-4">
+              {featuredClient.map((project, i) => (
+                <div key={project.slug} className="reveal-item" style={index(i + 1)}>
+                  <WorkCard
+                    project={project}
+                    index={i + 1}
+                    layout={i === 0 ? "wide" : "grid"}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <GroupHeading
+              label="Personal projects"
+              count={featuredPersonal.length}
+            />
+
+            <div className="mt-5 grid items-start gap-4 sm:grid-cols-2">
+              {featuredPersonal.map((project, i) => (
+                <div
+                  key={project.slug}
+                  className="reveal-item"
+                  style={index(i + 1)}
+                >
+                  <WorkCard
+                    project={project}
+                    index={featuredClient.length + i + 1}
+                    layout="grid"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </Reveal>
 

@@ -40,6 +40,7 @@ Success means:
 | Full-bleed hero portrait | Typography-led hero: oversized name over a hairline grid with a ghosted watermark |
 | Hairline grid + `+` crosshair ticks | Viewport-fixed `PageFrame` overlay, `aria-hidden`, pure CSS. Ticks share the grid's 1152px box and render at ~18px, one per column, so they never stretch over the type |
 | Solid color nav bar | Fully opaque black bar; no translucency or backdrop blur |
+| Full-bleed screenshot frames | Project images keep their own aspect ratio; the frame wraps the image instead of cropping it |
 | Floating project thumbnail card | Featured project (Lucky 8 POS) mini-card linking into the archive |
 | Black "Let's Talk" card | Same card, `RD` monogram, name, `Software Engineer`, arrow link |
 | Mixed-weight display headlines | Bold white + `slate-500` muted phrases at display scale |
@@ -157,19 +158,16 @@ and `Magnetic` (pointer tracking).
 Fixed `top-0`, `z-50`, fully opaque `bg-black`, bottom hairline — no backdrop
 blur, matching the reference's solid color band. Left: `Renz Rendel De Arroz ®`
 (rendered from `site.name`) linking to `/`. Center (`lg+`): About, Experience,
-Work, Contact with a scroll-spy underline and a hover underline sweep. The four
-are contiguous so the active marker advances one step at a time — `Archive` is
-deliberately *not* in this row, because it is a route rather than a scroll
-position and a fifth entry broke the progression. It sits in the right cluster
-instead, immediately left of `Résumé`, in the same `.label` style; it takes
-`aria-current="page"` on `/projects`. The section tabs use
-`aria-current="location"` at home and are never highlighted on `/projects`.
-Right: `Archive`, `Résumé ↗` ghost button (opens `/resume.pdf` in a new tab),
-and a hamburger under `lg`; the drawer carries About, Experience, Work, Archive,
-Contact, so nothing is unreachable below `lg`. A 1px `nav-progress` line tracks
-document scroll. Drawer: fixed full-screen opaque panel, links + socials,
-`Escape` closes, body scroll locked, focus moved into the panel and returned to
-the trigger. Skip link to `#content` precedes the nav.
+Work, Contact, Archive with a scroll-spy underline and a hover underline sweep.
+The four section tabs take `aria-current="location"` as the page scrolls; they
+are never highlighted on `/projects`. `Archive` is a route tab and stays fifth,
+after Contact: it takes `aria-current="page"` on `/projects`. Right: `Résumé ↗`
+ghost button (opens `/resume.pdf` in a new tab) and a hamburger under `lg`. At
+768–1023 five tabs plus the 151px logotype cannot hold a centred row, so the
+hamburger carries them and the drawer lists the same five. A 1px `nav-progress`
+line tracks document scroll. Drawer: fixed full-screen opaque panel, links +
+socials, `Escape` closes, body scroll locked, focus moved into the panel and
+returned to the trigger. Skip link to `#content` precedes the nav.
 
 ### 2. Hero
 
@@ -195,8 +193,10 @@ the trigger. Skip link to `#content` precedes the nav.
 Full-bleed, `border-t`, `overflow-x: auto` with hidden scrollbars. `overscroll-behavior-x: contain` is scoped to `(hover: none)` only: on pointer
 devices it makes the strip latch trackpad gestures and drop their vertical
 delta, freezing the page while the pointer crosses the strip. Five
-featured project screenshots at `clamp(13rem, 24vw, 26rem)`, every second card
-dropped 2.5rem. Each card links to `/projects#slug` and carries a label row of
+featured project screenshots held to a uniform `clamp(9rem, 13vw, 15rem)`
+height with `w-auto`, so every image keeps its own ratio and the label rows
+stay on one baseline while card widths vary. Every second card drops 2.5rem.
+Each card links to `/projects#slug` and carries a label row of
 `✳ TITLE ... /TAG`. The track translates as the section crosses the viewport
 (0 → full overflow); under reduced motion the drift is skipped and the row
 remains swipeable, so no card becomes unreachable.
@@ -242,13 +242,16 @@ translates. Mobile stacks period above title.
 
 ### 8. Selected work
 
-`id="work"`. `SectionHeading` with count from `featuredProjects.length`.
-First featured project gets a full-width card, remaining projects sit in a
-2-column grid at `lg`. `WorkCard`: hairline border, index `01`, image
-(`aspect-[21/9]` wide, `aspect-[16/10]` grid), title + year row, description
-clamped to 3 lines, tag chips, arrow. Below the grid: an `ALL PROJECTS (06)`
-button — hairline box, label, solid `sky-400` arrow square — linking to
-`/projects`.
+`id="work"`. `SectionHeading` with count from `featuredProjects.length`, then
+two labelled groups driven by `project.category`: `CLIENT PROJECTS (01)` and
+`PERSONAL PROJECTS (04)`. Each group header is a `.label` row with the count on
+the right and the first row's hairline beneath. The client group's first card is
+full width; the personal group is a 2-column, top-aligned grid so unequal image
+heights do not stretch a card's border. `WorkCard`: hairline border, index
+`01`–`05`, image at the screenshot's own ratio (`h-auto w-full` — no crop, no
+letterbox), title + year row, description clamped to 3 lines, tag chips, arrow.
+Below the groups: an `ALL PROJECTS (06)` button — hairline box, label, solid
+`sky-400` arrow square — linking to `/projects`.
 
 ### 9. Process
 
@@ -287,10 +290,12 @@ wordmark clipped at the bottom edge, then a black bar with
 
 ### 14. `/projects` archive
 
-Header: `✳ ARCHIVE`, `FULL ARCHIVE (06)`, one-line description. Rows: hairline
-top, year (2), thumbnail (2), title/description/tags (8), arrow. Each row keeps
-`id={project.slug}` and `scroll-mt-24` so `/projects#slug` still resolves.
-Nav and footer shared with home.
+Header: `✳ ARCHIVE`, `FULL ARCHIVE (06)`, one-line description. Two labelled
+sections, `CLIENT PROJECTS (01)` then `PERSONAL PROJECTS (05)`, newest first
+within each. Rows: hairline top, year (2), thumbnail (2) at the screenshot's own
+ratio, title/description/tags (8), arrow. Each row keeps `id={project.slug}` and
+`scroll-mt-24` so `/projects#slug` still resolves. Nav and footer shared with
+home.
 
 ## Motion
 

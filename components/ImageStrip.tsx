@@ -78,7 +78,7 @@ export function ImageStrip({ items }: ImageStripProps) {
           <Link
             key={project.slug}
             href={`/projects#${project.slug}`}
-            className={`group block w-[clamp(13rem,24vw,26rem)] shrink-0${
+            className={`group block shrink-0${
               i % 2 === 1 ? " mt-10" : ""
             }`}
           >
@@ -87,8 +87,8 @@ export function ImageStrip({ items }: ImageStripProps) {
                 src={project.image}
                 alt={`${project.title} screenshot`}
                 placeholder="blur"
-                sizes="(min-width: 1024px) 26rem, 60vw"
-                className="aspect-[4/3] w-full object-cover"
+                sizes="(min-width: 1024px) 30rem, 70vw"
+                className="h-[clamp(9rem,13vw,15rem)] w-auto"
               />
             </div>
 

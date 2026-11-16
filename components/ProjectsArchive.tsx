@@ -8,13 +8,105 @@ import { PageFrame } from "./PageFrame";
 import { Reveal } from "./Reveal";
 import { SiteFooter } from "./SiteFooter";
 import { TagPill } from "./TagPill";
-import { projects } from "@/lib/projects";
+import {
+  clientProjects,
+  personalProjects,
+  projects,
+  type Project,
+} from "@/lib/projects";
 
-const sortedProjects = [...projects].sort(
-  (a, b) => Number(b.year) - Number(a.year),
-);
+const byYear = (list: Project[]) =>
+  [...list].sort((a, b) => Number(b.year) - Number(a.year));
+
+const groups = [
+  {
+    id: "client-projects",
+    label: "Client projects",
+    items: byYear(clientProjects),
+  },
+  {
+    id: "personal-projects",
+    label: "Personal projects",
+    items: byYear(personalProjects),
+  },
+];
 
 const index = (i: number) => ({ "--i": i }) as CSSProperties;
+
+function ArchiveRow({ project, index: i }: { project: Project; index: number }) {
+  return (
+    <li
+      id={project.slug}
+      className="reveal-item group scroll-mt-24 border-t border-white/10 last:border-b"
+      style={index(i % 4)}
+    >
+      <div className="grid gap-4 py-8 transition-colors sm:grid-cols-12 sm:gap-6 lg:group-hover:bg-white/[0.02]">
+        <p className="label sm:col-span-2 lg:pt-1 group-hover:text-sky-300">
+          {project.year}
+        </p>
+
+        <div className="sm:col-span-2">
+          <div className="image-pan overflow-hidden rounded border border-white/10">
+            <Image
+              src={project.image}
+              alt={`${project.title} screenshot`}
+              placeholder="blur"
+              priority={i < 2}
+              sizes="(min-width: 640px) 12rem, 100vw"
+              className="h-auto w-full"
+            />
+          </div>
+        </div>
+
+        <div className="sm:col-span-7">
+          <h3 className="text-base font-medium text-white">
+            {project.title}
+            {project.href ? (
+              <ArrowUpRight
+                size={15}
+                aria-hidden="true"
+                className="ml-1.5 inline-block align-baseline text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            ) : null}
+          </h3>
+
+          <p className="mt-2 text-sm leading-relaxed text-slate-400 transition-colors group-hover:text-slate-300">
+            {project.description}
+          </p>
+
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-slate-300"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex sm:col-span-1 sm:justify-end">
+          {project.href ? (
+            <Magnetic strength={5}>
+              <Link
+                href={project.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`Visit ${project.title} (opens in a new tab)`}
+                className="flex size-11 items-center justify-center rounded-full border border-white/10 text-slate-400 transition-colors hover:border-sky-400/50 hover:text-sky-300"
+              >
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </Magnetic>
+          ) : (
+            <span className="label sm:pt-3">—</span>
+          )}
+        </div>
+      </div>
+    </li>
+  );
+}
 
 export function ProjectsArchive() {
   return (
@@ -43,88 +135,38 @@ export function ProjectsArchive() {
 
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-400">
                 Every project I&apos;ve shipped and kept around to talk about,
-                from point-of-sale systems to small tools.
+                from a client point-of-sale system to personal tools.
               </p>
             </header>
           </Reveal>
 
-          <Reveal variant="group" className="mt-14">
-            <ul>
-              {sortedProjects.map((project, i) => (
-                <li
-                  key={project.slug}
-                  id={project.slug}
-                  className="reveal-item group scroll-mt-24 border-t border-white/10 last:border-b"
-                  style={index(i % 4)}
+          {groups.map((group) => (
+            <section
+              key={group.id}
+              aria-labelledby={`${group.id}-heading`}
+              className="mt-14"
+            >
+              <div className="flex items-baseline justify-between gap-4 pb-4">
+                <h2
+                  id={`${group.id}-heading`}
+                  className="label text-white"
                 >
-                  <div className="grid gap-4 py-8 transition-colors sm:grid-cols-12 sm:gap-6 lg:group-hover:bg-white/[0.02]">
-                    <p className="label sm:col-span-2 lg:pt-1 group-hover:text-sky-300">
-                      {project.year}
-                    </p>
+                  {group.label}
+                </h2>
+                <span className="label">
+                  ({String(group.items.length).padStart(2, "0")})
+                </span>
+              </div>
 
-                    <div className="sm:col-span-2">
-                      <div className="image-pan overflow-hidden rounded border border-white/10">
-                        <Image
-                          src={project.image}
-                          alt={`${project.title} screenshot`}
-                          placeholder="blur"
-                          priority={i < 2}
-                          sizes="(min-width: 640px) 12rem, 100vw"
-                          className="aspect-video w-full object-cover"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="sm:col-span-7">
-                      <h2 className="text-base font-medium text-white">
-                        {project.title}
-                        {project.href ? (
-                          <ArrowUpRight
-                            size={15}
-                            aria-hidden="true"
-                            className="ml-1.5 inline-block align-baseline text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                          />
-                        ) : null}
-                      </h2>
-
-                      <p className="mt-2 text-sm leading-relaxed text-slate-400 transition-colors group-hover:text-slate-300">
-                        {project.description}
-                      </p>
-
-                      <ul className="mt-3 flex flex-wrap gap-2">
-                        {project.tags.map((tag) => (
-                          <li
-                            key={tag}
-                            className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-slate-300"
-                          >
-                            {tag}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="flex sm:col-span-1 sm:justify-end">
-                      {project.href ? (
-                        <Magnetic strength={5}>
-                          <Link
-                            href={project.href}
-                            target="_blank"
-                            rel="noreferrer noopener"
-                            aria-label={`Visit ${project.title} (opens in a new tab)`}
-                            className="flex size-11 items-center justify-center rounded-full border border-white/10 text-slate-400 transition-colors hover:border-sky-400/50 hover:text-sky-300"
-                          >
-                            <ArrowUpRight size={16} aria-hidden="true" />
-                          </Link>
-                        </Magnetic>
-                      ) : (
-                        <span className="label sm:pt-3">—</span>
-                      )}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+              <Reveal variant="group">
+                <ul>
+                  {group.items.map((project, i) => (
+                    <ArchiveRow key={project.slug} project={project} index={i} />
+                  ))}
+                </ul>
+              </Reveal>
+            </section>
+          ))}
         </div>
       </main>
 
