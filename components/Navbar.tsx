@@ -14,21 +14,16 @@ import {
 } from "lucide-react";
 import { site } from "@/lib/site";
 
-type Tab =
-  | { label: string; kind: "section"; id: string }
-  | { label: string; kind: "route"; href: string };
+type Section = { label: string; id: string };
 
-const tabs: readonly Tab[] = [
-  { label: "About", kind: "section", id: "about" },
-  { label: "Experience", kind: "section", id: "experience" },
-  { label: "Work", kind: "section", id: "work" },
-  { label: "Archive", kind: "route", href: "/projects" },
-  { label: "Contact", kind: "section", id: "contact" },
+const sections: readonly Section[] = [
+  { label: "About", id: "about" },
+  { label: "Experience", id: "experience" },
+  { label: "Work", id: "work" },
+  { label: "Contact", id: "contact" },
 ];
 
-const sectionIds = tabs.flatMap((tab) =>
-  tab.kind === "section" ? [tab.id] : [],
-);
+const archive = { label: "Archive", href: "/projects" } as const;
 
 const socials = [
   { label: "GitHub profile", href: site.socials.github, Icon: Github },
@@ -41,7 +36,7 @@ export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [activeSection, setActiveSection] = useState<string>(
-    isHome ? sectionIds[0] : "",
+    isHome ? sections[0].id : "",
   );
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -55,11 +50,11 @@ export function Navbar() {
 
     const handleScroll = () => {
       const marker = window.innerHeight * 0.35;
-      let nextSection: string = sectionIds[0];
+      let nextSection: string = sections[0].id;
 
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= marker) nextSection = id;
+      for (const item of sections) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= marker) nextSection = item.id;
       }
 
       setActiveSection(nextSection);
@@ -128,17 +123,33 @@ export function Navbar() {
     triggerRef.current?.focus();
   };
 
-  const hrefFor = (tab: Tab) =>
-    tab.kind === "section"
-      ? isHome
-        ? `#${tab.id}`
-        : `/#${tab.id}`
-      : tab.href;
+  const hrefFor = (section: Section) =>
+    isHome ? `#${section.id}` : `/#${section.id}`;
 
-  const isTabActive = (tab: Tab) =>
-    tab.kind === "section"
-      ? activeSection === tab.id
-      : pathname.startsWith("/projects");
+  const archiveActive = pathname.startsWith(archive.href);
+
+  // Drawer order keeps Archive next to Work. The bar itself only walks the
+  // four scroll sections so the active underline moves one step at a time.
+  const menuItems = [
+    ...sections.slice(0, 3).map((section) => ({
+      label: section.label,
+      href: hrefFor(section),
+      active: activeSection === section.id,
+      current: "location" as const,
+    })),
+    {
+      label: archive.label,
+      href: archive.href,
+      active: archiveActive,
+      current: "page" as const,
+    },
+    ...sections.slice(3).map((section) => ({
+      label: section.label,
+      href: hrefFor(section),
+      active: activeSection === section.id,
+      current: "location" as const,
+    })),
+  ];
 
   return (
     <>
@@ -163,27 +174,21 @@ export function Navbar() {
 
             <nav aria-label="Sections" className="hidden justify-self-center lg:block">
               <ul className="flex items-center gap-8">
-                {tabs.map((tab) => {
-                  const active = isTabActive(tab);
+                {sections.map((section) => {
+                  const active = activeSection === section.id;
 
                   return (
-                    <li key={tab.label}>
+                    <li key={section.id}>
                       <Link
-                        href={hrefFor(tab)}
-                        aria-current={
-                          active
-                            ? tab.kind === "section"
-                              ? "location"
-                              : "page"
-                            : undefined
-                        }
+                        href={hrefFor(section)}
+                        aria-current={active ? "location" : undefined}
                         className={`label relative py-2 transition-colors ${
                           active
                             ? "text-sky-300"
                             : "link-sweep text-slate-400 hover:text-white"
                         }`}
                       >
-                        {tab.label}
+                        {section.label}
                         {active ? (
                           <span className="absolute inset-x-0 -bottom-px h-px bg-sky-300" />
                         ) : null}
@@ -194,7 +199,22 @@ export function Navbar() {
               </ul>
             </nav>
 
-            <div className="col-start-3 flex items-center justify-self-end gap-2">
+            <div className="col-start-3 flex items-center justify-self-end gap-3">
+              <Link
+                href={archive.href}
+                aria-current={archiveActive ? "page" : undefined}
+                className={`label relative hidden py-2 transition-colors lg:inline-flex ${
+                  archiveActive
+                    ? "text-sky-300"
+                    : "link-sweep text-slate-400 hover:text-white"
+                }`}
+              >
+                {archive.label}
+                {archiveActive ? (
+                  <span className="absolute inset-x-0 -bottom-px h-px bg-sky-300" />
+                ) : null}
+              </Link>
+
               <a
                 href="/resume.pdf"
                 target="_blank"
@@ -241,15 +261,15 @@ export function Navbar() {
           className="fixed inset-0 z-40 flex flex-col justify-between bg-black px-6 pb-10 pt-24 outline-none lg:hidden"
         >
           <ul>
-            {tabs.map((tab) => (
-              <li key={tab.label}>
+            {menuItems.map((item) => (
+              <li key={item.label}>
                 <Link
-                  href={hrefFor(tab)}
+                  href={item.href}
                   onClick={closeMenu}
-                  aria-current={isTabActive(tab) ? "page" : undefined}
+                  aria-current={item.active ? item.current : undefined}
                   className="flex items-center justify-between border-b border-white/10 py-4 text-3xl font-medium tracking-tight text-white transition-colors hover:text-sky-300"
                 >
-                  {tab.label}
+                  {item.label}
                   <ArrowUpRight size={20} aria-hidden="true" className="text-slate-500" />
                 </Link>
               </li>

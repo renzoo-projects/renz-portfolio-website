@@ -157,16 +157,19 @@ and `Magnetic` (pointer tracking).
 Fixed `top-0`, `z-50`, fully opaque `bg-black`, bottom hairline — no backdrop
 blur, matching the reference's solid color band. Left: `Renz Rendel De Arroz ®`
 (rendered from `site.name`) linking to `/`. Center (`lg+`): About, Experience,
-Work, Archive, Contact with a scroll-spy underline and a hover underline sweep.
-`Archive` is a route tab (`/projects`, after `Work`) and takes
-`aria-current="page"` there; the four section tabs use `aria-current="location"`
-and are never highlighted on `/projects`. The link row needs `lg` because five
-tabs plus a 151px logotype no longer fit a centred row at 768–1023, where the
-hamburger takes over. Right: `Résumé ↗` ghost button (opens
-`/resume.pdf` in a new tab) and a hamburger under `lg`. A 1px `nav-progress`
-line tracks document scroll. Drawer: fixed full-screen opaque panel, links +
-socials, `Escape` closes, body scroll locked, focus moved into the panel and
-returned to the trigger. Skip link to `#content` precedes the nav.
+Work, Contact with a scroll-spy underline and a hover underline sweep. The four
+are contiguous so the active marker advances one step at a time — `Archive` is
+deliberately *not* in this row, because it is a route rather than a scroll
+position and a fifth entry broke the progression. It sits in the right cluster
+instead, immediately left of `Résumé`, in the same `.label` style; it takes
+`aria-current="page"` on `/projects`. The section tabs use
+`aria-current="location"` at home and are never highlighted on `/projects`.
+Right: `Archive`, `Résumé ↗` ghost button (opens `/resume.pdf` in a new tab),
+and a hamburger under `lg`; the drawer carries About, Experience, Work, Archive,
+Contact, so nothing is unreachable below `lg`. A 1px `nav-progress` line tracks
+document scroll. Drawer: fixed full-screen opaque panel, links + socials,
+`Escape` closes, body scroll locked, focus moved into the panel and returned to
+the trigger. Skip link to `#content` precedes the nav.
 
 ### 2. Hero
 
