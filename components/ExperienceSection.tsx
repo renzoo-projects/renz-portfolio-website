@@ -1,6 +1,10 @@
+import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 import { experiences } from "@/lib/experiences";
+
+const index = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export function ExperienceSection() {
   return (
@@ -20,14 +24,18 @@ export function ExperienceSection() {
           }
         />
 
-        <ul className="mt-12">
-          {experiences.map((experience) => (
-            <li
-              key={experience.title}
-              className="group border-t border-white/10 last:border-b"
-            >
-              <div className="grid gap-4 py-8 transition-colors lg:grid-cols-12 lg:gap-8 lg:group-hover:bg-white/[0.02]">
-                <p className="label lg:col-span-2 lg:pt-1">{experience.period}</p>
+        <Reveal variant="group" className="mt-12">
+          <ul>
+            {experiences.map((experience, i) => (
+              <li
+                key={experience.title}
+                className="reveal-item group border-t border-white/10 last:border-b"
+                style={index(i)}
+              >
+                <div className="grid gap-4 py-8 transition-colors lg:grid-cols-12 lg:gap-8 lg:group-hover:bg-white/[0.02]">
+                  <p className="label lg:col-span-2 lg:pt-1 group-hover:text-sky-300">
+                    {experience.period}
+                  </p>
 
                 <div className="lg:col-span-7">
                   <h3 className="text-base font-medium text-white">
@@ -72,8 +80,9 @@ export function ExperienceSection() {
                 </ul>
               </div>
             </li>
-          ))}
-        </ul>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

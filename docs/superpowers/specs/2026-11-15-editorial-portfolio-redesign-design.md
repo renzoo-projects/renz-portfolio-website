@@ -210,13 +210,31 @@ Nav and footer shared with home.
 
 ## Motion
 
-- Reuse `fade-up` keyframes. `.fade-in` with `--delay` for hero elements.
-- `.reveal` keeps the CSS `animation-timeline: view()` progressive enhancement;
-  content is fully visible without it.
-- Hover transitions capped at 200–300ms; image scale 700ms.
-- Everything inside `@media (prefers-reduced-motion: no-preference)`.
-- `CursorFollower` stays a single pointer-driven rAF transform, hidden under
-  `(hover: none)` and reduced motion.
+Implemented as a CSS-first layer with one small client primitive. No animation
+library; every effect is transform/opacity only.
+
+- **Load choreography.** `.fade-in` with `--delay` staggers the hero micro-row,
+  headline, cards and scroll cue. The two name lines sit in `overflow-hidden`
+  `.mask-line` wrappers whose `.mask-line-inner` slides up 110%. Hero cards use
+  `.drift-in` (24px rise out of a 2deg tilt). The watermark scales from 1.06.
+- **Scroll reveals.** `Reveal` (IntersectionObserver, adds `.is-visible` once)
+  drives `.reveal` for blocks and `.reveal-group` for lists, where each
+  `.reveal-item` cascades with `--i * 90ms`.
+- **Fail-safe gating.** The hidden state is scoped to `html.js`, set by an
+  inline head script only when motion is allowed. Without JavaScript, or under
+  reduced motion, every element renders fully visible.
+- **Ambient motion.** A real-data marquee (`lib/toolkit`) between Work and
+  Contact, paused on hover; a 1px nav scroll-progress line; a masked digit roll
+  on section counters (`02`, `05`, `06`).
+- **Hover.** `hover-lift` raises cards 2px, `image-pan` pans and scales
+  thumbnails over 700ms, `link-sweep` draws an underline, `Magnetic` pulls
+  discrete arrow buttons a few pixels toward the pointer.
+- **Page transitions.** `app/template.tsx` replays an opacity-only `page-in` on
+  every navigation. Opacity-only so the fixed nav and `PageFrame` are not
+  re-parented by a transformed ancestor.
+- **Cursor.** The glow follows the pointer and scales to 1.55 over interactive
+  elements; a small sky dot trails with easing. Hidden under `(hover: none)`.
+- Everything sits inside `@media (prefers-reduced-motion: no-preference)`.
 
 ## Accessibility
 

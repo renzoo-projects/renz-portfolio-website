@@ -69,8 +69,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${interTight.variable}`}>
-      <body className="bg-black font-sans text-white antialiased">{children}</body>
+    <html
+      lang="en"
+      className={`${inter.variable} ${interTight.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="bg-black font-sans text-white antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{if(window.matchMedia('(prefers-reduced-motion: no-preference)').matches){document.documentElement.classList.add('js')}}catch(e){}})();",
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

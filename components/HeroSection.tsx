@@ -72,9 +72,11 @@ export function HeroSection() {
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden px-6 pb-10 pt-24 sm:px-10 lg:px-16">
       <span
         aria-hidden="true"
-        className="display pointer-events-none absolute -top-10 left-1/2 -z-10 -translate-x-1/2 select-none text-[22vw] font-bold uppercase text-white/[0.03]"
+        className="pointer-events-none absolute -top-10 left-1/2 -z-10 -translate-x-1/2 select-none"
       >
-        Renz
+        <span className="watermark display block text-[22vw] font-bold uppercase text-white/[0.03]">
+          Renz
+        </span>
       </span>
 
       <div className="fade-in flex items-center justify-between">
@@ -92,25 +94,35 @@ export function HeroSection() {
         </p>
       </div>
 
-      <div
-        className="fade-in grid w-full max-w-sm gap-3 md:max-w-xl md:grid-cols-2 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-16 lg:w-72 lg:max-w-none lg:grid-cols-1 lg:content-start lg:gap-4 lg:pt-24"
-        style={delay(200)}
-      >
-        <div className="pointer-events-auto">
+      <div className="grid w-full max-w-sm gap-3 md:max-w-xl md:grid-cols-2 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-16 lg:w-72 lg:max-w-none lg:grid-cols-1 lg:content-start lg:gap-4 lg:pt-24">
+        <div className="drift-in pointer-events-auto" style={delay(220)}>
           <ProjectCard />
         </div>
-        <div className="pointer-events-auto">
+        <div className="drift-in pointer-events-auto" style={delay(340)}>
           <TalkCard />
         </div>
       </div>
 
-      <div className="fade-in mt-10 lg:mt-0" style={delay(300)}>
+      <div className="mt-10 lg:mt-0">
         <h1 className="display text-[clamp(3rem,9vw,8rem)] font-bold uppercase leading-[0.92] text-white">
-          Renz Rendel
+          <span className="mask-line">
+            <span className="mask-line-inner" style={delay(380)}>
+              Renz Rendel
+            </span>
+          </span>
           <br />
-          De Arroz
+          <span className="mask-line">
+            <span className="mask-line-inner" style={delay(500)}>
+              De Arroz
+            </span>
+          </span>
         </h1>
-        <p className="label mt-8 hidden justify-end lg:flex">Scroll to explore ↓</p>
+        <p
+          className="fade-in label mt-8 hidden justify-end lg:flex"
+          style={delay(700)}
+        >
+          Scroll to explore ↓
+        </p>
       </div>
     </section>
   );

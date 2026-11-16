@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { Reveal } from "./Reveal";
 import { TagPill } from "./TagPill";
 
 type SectionHeadingProps = {
@@ -9,6 +10,8 @@ type SectionHeadingProps = {
   className?: string;
 };
 
+const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
+
 export function SectionHeading({
   label,
   title,
@@ -17,14 +20,20 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <header className={className}>
+    <Reveal className={className}>
       <TagPill>{label}</TagPill>
 
       <h2 className="display mt-6 text-[clamp(1.6rem,3.2vw,2.75rem)] font-semibold text-white">
         {title}
         {count !== undefined ? (
           <span className="ml-2 align-super font-sans text-xs font-normal tracking-widest text-slate-400">
-            ({String(count).padStart(2, "0")})
+            (
+            <span className="digit">
+              <span className="digit-inner" style={delay(240)}>
+                {String(count).padStart(2, "0")}
+              </span>
+            </span>
+            )
           </span>
         ) : null}
       </h2>
@@ -34,6 +43,6 @@ export function SectionHeading({
           {description}
         </p>
       ) : null}
-    </header>
+    </Reveal>
   );
 }

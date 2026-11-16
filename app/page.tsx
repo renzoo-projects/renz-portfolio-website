@@ -4,12 +4,14 @@ import { ContactSection } from "@/components/ContactSection";
 import { CursorFollower } from "@/components/CursorFollower";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { HeroSection } from "@/components/HeroSection";
+import { Marquee } from "@/components/Marquee";
 import { Navbar } from "@/components/Navbar";
 import { PageFrame } from "@/components/PageFrame";
 import { SiteFooter } from "@/components/SiteFooter";
 import { WorkSection } from "@/components/WorkSection";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
+import { toolkit } from "@/lib/toolkit";
 
 export const metadata: Metadata = {
   alternates: {
@@ -56,6 +58,7 @@ export default function Home() {
         <AboutSection />
         <ExperienceSection />
         <WorkSection />
+        <Marquee items={toolkit} />
         <ContactSection />
       </main>
 

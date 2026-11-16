@@ -19,8 +19,8 @@ export function WorkCard({
   const wide = layout === "wide";
 
   return (
-    <article className="surface group relative overflow-hidden transition-colors hover:border-sky-400/40">
-      <div className="relative">
+    <article className="surface hover-lift group relative overflow-hidden transition-colors hover:border-sky-400/40">
+      <div className="image-pan relative overflow-hidden">
         <Image
           src={project.image}
           alt={`${project.title} screenshot`}
@@ -31,9 +31,7 @@ export function WorkCard({
               ? "(min-width: 1024px) 72rem, 100vw"
               : "(min-width: 1024px) 36rem, 100vw"
           }
-          className={`w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] ${
-            wide ? "aspect-[21/9]" : "aspect-[16/10]"
-          }`}
+          className={`w-full object-cover ${wide ? "aspect-[21/9]" : "aspect-[16/10]"}`}
         />
         <span
           aria-hidden="true"

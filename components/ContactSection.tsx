@@ -1,4 +1,7 @@
+import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { Magnetic } from "./Magnetic";
+import { Reveal } from "./Reveal";
 import { TagPill } from "./TagPill";
 import { site } from "@/lib/site";
 
@@ -48,6 +51,8 @@ const cells: Cell[] = [
   },
 ];
 
+const index = (i: number) => ({ "--i": i }) as CSSProperties;
+
 export function ContactSection() {
   return (
     <section
@@ -55,49 +60,56 @@ export function ContactSection() {
       className="relative scroll-mt-20 border-t border-white/10 px-6 py-20 sm:px-10 sm:py-28 lg:px-16"
     >
       <div className="mx-auto max-w-6xl">
-        <TagPill>Contact</TagPill>
+        <Reveal>
+          <TagPill>Contact</TagPill>
 
-        <h2 className="display mt-6 text-[clamp(2rem,5vw,4rem)] font-bold uppercase">
-          <span className="text-white">Let&apos;s work </span>
-          <span className="text-slate-500">together</span>
-        </h2>
+          <h2 className="display mt-6 text-[clamp(2rem,5vw,4rem)] font-bold uppercase">
+            <span className="text-white">Let&apos;s work </span>
+            <span className="text-slate-500">together</span>
+          </h2>
 
-        <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-400">
-          Open to full-time roles and freelance projects. The quickest way to
-          reach me is a message on any of the links below.
-        </p>
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-400">
+            Open to full-time roles and freelance projects. The quickest way to
+            reach me is a message on any of the links below.
+          </p>
+        </Reveal>
 
-        <ul className="mt-12 grid grid-cols-1 border-t border-white/10 sm:grid-cols-2 lg:grid-cols-5">
-          {cells.map((cell) => (
-            <li
-              key={cell.label}
-              className="flex border-b border-white/10 sm:border-r"
-            >
-              <a
-                href={cell.href}
-                {...(cell.external
-                  ? { target: "_blank", rel: "noreferrer noopener" }
-                  : {})}
-                className="group flex min-h-24 flex-1 flex-col justify-between p-5 transition-colors hover:bg-white/[0.03] hover:text-sky-300"
+        <Reveal variant="group" className="mt-12">
+          <ul className="grid grid-cols-1 border-t border-white/10 sm:grid-cols-2 lg:grid-cols-5">
+            {cells.map((cell, i) => (
+              <li
+                key={cell.label}
+                className="reveal-item flex border-b border-white/10 sm:border-r"
+                style={index(i)}
               >
-                <span className="label flex items-center justify-between gap-2">
-                  {cell.label}
-                  <ArrowUpRight
-                    size={13}
-                    aria-hidden="true"
-                    className="shrink-0 text-slate-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300"
-                  />
-                </span>
-                <span className="mt-6 line-clamp-2 text-xs break-words text-slate-300 transition-colors group-hover:text-sky-300">
-                  {cell.value}
-                </span>
-                {cell.external ? (
-                  <span className="sr-only"> (opens in a new tab)</span>
-                ) : null}
-              </a>
-            </li>
-          ))}
-        </ul>
+                <a
+                  href={cell.href}
+                  {...(cell.external
+                    ? { target: "_blank", rel: "noreferrer noopener" }
+                    : {})}
+                  className="group flex min-h-24 flex-1 flex-col justify-between p-5 transition-colors hover:bg-white/[0.03] hover:text-sky-300"
+                >
+                  <span className="label flex items-center justify-between gap-2">
+                    {cell.label}
+                    <Magnetic strength={4}>
+                      <ArrowUpRight
+                        size={13}
+                        aria-hidden="true"
+                        className="shrink-0 text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300"
+                      />
+                    </Magnetic>
+                  </span>
+                  <span className="mt-6 line-clamp-2 text-xs break-words text-slate-300 transition-colors group-hover:text-sky-300">
+                    {cell.value}
+                  </span>
+                  {cell.external ? (
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  ) : null}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

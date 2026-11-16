@@ -147,7 +147,9 @@ export function Navbar() {
                       href={hrefFor(item.id)}
                       aria-current={active ? "location" : undefined}
                       className={`label relative py-2 transition-colors ${
-                        active ? "text-sky-300" : "text-slate-400 hover:text-white"
+                        active
+                          ? "text-sky-300"
+                          : "link-sweep text-slate-400 hover:text-white"
                       }`}
                     >
                       {item.label}
@@ -190,6 +192,10 @@ export function Navbar() {
             </button>
           </div>
         </div>
+        <div
+          aria-hidden="true"
+          className="nav-progress absolute inset-x-0 bottom-0 h-px bg-sky-300/70"
+        />
       </header>
 
       {open ? (
