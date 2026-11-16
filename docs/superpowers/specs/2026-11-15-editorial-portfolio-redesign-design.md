@@ -1,31 +1,34 @@
 # Editorial Portfolio Redesign — Design Spec
 
 Date: 2026-11-15
-Status: Approved in chat; pending written review
+Status: Approved in chat; revised 2026-11-16 for the motion/layout pass
 
 ## Purpose
 
-Restructure renzdearroz.com from the current two-column layout (sticky left
-sidebar + scrolling right column) into an editorial, full-bleed portfolio in the
-visual language of the Dribbble reference "Personal Portfolio Framer Website"[^1]
-by Sk Nahid Hasan, while keeping the site's own identity: black base, white text,
-sky accent, Inter typography.
+Restructure renzdearroz.com from a two-column layout (sticky left sidebar +
+scrolling right column) into an editorial, full-bleed portfolio in the visual
+language of two Dribbble references — "Personal Portfolio Framer Website"[^1] by
+Sk Nahid Hasan for the frame, and the "Portfoliob" motion reel[^2] for the
+section skeleton and animation vocabulary — while keeping the site's own
+identity: black base, white text, sky accent, Inter typography.
 
 Success means:
 
 - The homepage reads as a designed brand page, not a CV layout.
 - All content remains Renz's real content. No invented services, statistics,
-  testimonials, or client logos.
+  testimonials, awards, articles, or client logos.
 - The `/projects` archive is retained and restyled to match.
 - No regression in SEO metadata, structured data, accessibility, or performance.
-- CSS-only motion; no new runtime dependencies beyond a display font.
+- CSS-first motion; no runtime animation library.
 
 [^1]: https://dribbble.com/shots/27497608-Personal-Portfolio-Framer-Website
+[^2]: https://cdn.dribbble.com/userupload/48159250/file/34c4b27d882164f1bd0b21afed382cfe.mp4
 
 ## Non-goals
 
 - No contact form (no backend).
-- No services, pricing, testimonials, or "trusted by" logo sections.
+- No pricing tiers, testimonials, awards, blog posts, client logos, or office
+  photo grids — Renz has none of those.
 - No light/paper sections; the site stays all-dark.
 - No project route restructure, CMS, or new data model.
 - No copy rewrite; existing About/Experience/Project text is preserved.
@@ -36,53 +39,74 @@ Success means:
 | --- | --- |
 | Full-bleed hero portrait | Typography-led hero: oversized name over a hairline grid with a ghosted watermark |
 | Hairline grid + `+` crosshair ticks | Viewport-fixed `PageFrame` overlay, `aria-hidden`, pure CSS |
+| Solid color nav bar | Fully opaque black bar; no translucency or backdrop blur |
 | Floating project thumbnail card | Featured project (Lucky 8 POS) mini-card linking into the archive |
 | Black "Let's Talk" card | Same card, `RD` monogram, name, `Software Engineer`, arrow link |
 | Mixed-weight display headlines | Bold white + `slate-500` muted phrases at display scale |
 | `✳` micro pill tags | `TagPill` with lucide `Asterisk` |
-| Stat / info cards | Hairline `surface` cards using only real facts (focus, toolkit, status) |
+| Offset image strip under the hero | `ImageStrip`: five real project screenshots, uneven heights, drifting on scroll |
+| Per-word blurred manifesto headline | `BlurText`: words sharpen left-to-right as the block enters |
+| Numbered service rows (`001`) | `CapabilityRows`: three capability clusters drawn from real project stacks |
+| Alternating-height process cards | `ProcessCards`: four steps at two heights (`stagger-cards`) |
+| FAQ with sticky heading | `FaqSection`: native `<details>` accordion beside the heading |
 | Light contact section with label/value grid | Dark label/value grid of real links (LinkedIn, GitHub, Facebook, Instagram, Résumé) |
+| Footer with giant wordmark | Giant `Renz®` wordmark above a black copyright bar |
 | Orange palette | Black surfaces, `sky-300`/`sky-400` accent |
+| Pricing, awards, testimonials, blog, company photos | Omitted — no real content exists for them |
 
 ## Architecture
 
 Server components by default. Client components only where interaction
-requires it: `Navbar` (scroll spy + mobile drawer) and `CursorFollower`.
+requires it: `Navbar` (scroll spy + mobile drawer), `CursorFollower`,
+`Reveal`/`BlurText` (IntersectionObserver), `ImageStrip` (scroll-linked drift),
+and `Magnetic` (pointer tracking).
 
 ### Component map
 
 | Component | Type | Responsibility |
 | --- | --- | --- |
-| `PageFrame` | server | Fixed hairline verticals + crosshair ticks, `aria-hidden` (one wrapper, two background layers) |
-| `Navbar` | client | Fixed top bar, scroll-spy active link, mobile drawer, résumé link |
-| `HeroSection` | server | Watermark, micro row, display headline, name, floating cards, scroll cue |
+| `PageFrame` | server | Fixed hairline verticals + crosshair ticks, `aria-hidden` |
+| `Navbar` | client | Fixed opaque top bar, scroll-spy active link, mobile drawer, résumé link, scroll-progress line |
+| `HeroSection` | server | Watermark, micro row, blur-in headline, name, floating cards, scroll cue |
+| `ImageStrip` | client | Full-bleed row of project screenshots that drifts horizontally on scroll |
+| `ManifestoSection` | server | `BlurText` statement at display scale |
 | `AboutSection` | server | Tag pill, mixed-weight headline, narrative + fact cards |
+| `CapabilityRows` | server | Three numbered capability rows with real stack chips and a project image |
 | `ExperienceSection` | server | Hairline rows from `lib/experiences` |
-| `WorkSection` | server | `WorkCard` grid from `featuredProjects`, archive CTA |
+| `WorkSection` | server | `WorkCard` grid from `featuredProjects`, archive button |
 | `WorkCard` | server | Single project card (image, index, meta, tags, link) |
+| `ProcessCards` | server | Four process steps in alternating-height cards |
+| `Marquee` | server | Auto-scrolling toolkit band built from real data |
+| `FaqSection` | server | `<details>` accordion with real Q&A beside the heading |
 | `ContactSection` | server | Display headline + label/value link grid |
-| `SiteFooter` | server | Wordmark, copyright, back-to-top |
+| `SiteFooter` | server | Statement, nav/profile columns, giant wordmark, black bar |
 | `SectionHeading` | server | Pill + display headline + optional count |
 | `TagPill` | server | `✳ LABEL` micro pill |
-| `ProjectsArchive` | server | Archive page body (replaces `ProjectsClientShell`) |
-| `CursorFollower` | client | Sky spotlight, scoped behind hero |
-
-`ProjectsClientShell.tsx` is replaced by `ProjectsArchive.tsx`. The old file is
-deleted once the new page renders, so no dead component remains.
+| `BlurText` | client | Splits a headline into words and sharpens them on entry |
+| `Reveal` | client | Adds `.is-visible` once, driving block or staggered-list reveals |
+| `Magnetic` | client | Pulls arrow buttons toward the pointer |
+| `CursorFollower` | client | Sky spotlight + trailing dot |
+| `ProjectsArchive` | server | Archive page body |
 
 ### Data
 
 - `lib/projects.ts`, `lib/experiences.ts`: unchanged content. Derived counts
   (`EXPERIENCE (02)`, `WORK (05)`, `ARCHIVE (06)`) are computed from the arrays,
   never hardcoded.
-- `lib/site.ts`: add an optional `email` field. Because no address was supplied,
-  it stays unset and the contact grid renders LinkedIn and Résumé cells instead.
-  Setting `site.email` later adds an Email cell with no other code changes.
-- `site.socials` supplies contact links and nav drawer socials.
+- `lib/toolkit.ts`: deduplicated union of experience techs and project tags,
+  capped at 12, shared by the marquee and the About toolkit card.
+- `lib/site.ts`: add an optional `email` field. Because no address was
+  supplied, it stays unset and the contact grid renders LinkedIn and Résumé
+  cells instead. Setting `site.email` later adds an Email cell, an Email line in
+  the footer, and rewrites the FAQ contact answer with no other code changes.
+- `site.socials` supplies contact links, footer columns, and nav drawer socials.
+- `CapabilityRows` looks its images up by project slug, so an unknown slug
+  fails the build instead of rendering an empty frame.
 
 ### Route structure
 
-- `/` — hero, about, experience, work, contact, footer.
+- `/` — hero, image strip, manifesto, about, capabilities, experience, work,
+  process, marquee, FAQ, contact, footer.
 - `/projects` — nav, page header, hairline project rows, footer.
 - Existing `sitemap.ts`, `robots.ts`, `manifest.ts`, `opengraph-image.tsx`,
   `twitter-image.tsx` are untouched.
@@ -95,28 +119,31 @@ deleted once the new page renders, so no dead component remains.
 
 - Ink: `#000000` page, `#07090c` surface, hairline `rgba(255,255,255,0.10)`,
   strong rule `rgba(255,255,255,0.18)`.
-- Text: `white` primary, `slate-400` secondary, `slate-500` muted display.
-- Accent: `sky-300` (`#7dd3fc`) text, `sky-400` (`#38bdf8`) borders,
-  `sky-400/10` fills.
+- Text: `white` primary, `slate-400` secondary, `slate-500` muted display only.
+- Accent: `sky-300` (`#7dd3fc`) text, `sky-400` (`#38bdf8`) borders and the
+  archive button fill.
 - Utilities: `.display` (Inter Tight, tight tracking, `text-wrap: balance`),
   `.label` (11px, uppercase, `tracking-[0.2em]`, `slate-400`), `.surface`,
-  `.hairline-x`, `.tick`.
+  `.hairline-t`, `.strip-track`, `.strip-scroll`, `.blur-word`,
+  `.stagger-cards`, `.wordmark-clip`.
 - Display font: `Inter_Tight` via `next/font/google`, variable
   `--font-display`, mapped in `@theme inline`.
 
 ### Layout
 
-- Content gutter: `px-6 sm:px-10 lg:px-16`; max width `max-w-6xl` on work and
-  archive, `max-w-4xl` on prose.
-- Section rhythm: `py-20 sm:py-28`.
+- Content gutter: `px-6 sm:px-10 lg:px-16`; max width `max-w-6xl` on every
+  section, `max-w-4xl` on prose.
+- The hero is `mx-auto max-w-[80rem]` so its 1152px inner width lines up with
+  `PageFrame` and the other sections at every viewport, including 1920px.
+- Section rhythm: `py-20 sm:py-28`; the manifesto and image strip breathe more
+  (`py-24 sm:py-32`, `py-14 sm:py-16`).
 - Grid: 12 columns at `lg` that the hairline frame visually aligns with.
-- Borders and rules carry separation instead of dramatic shadows or gradients.
-- The only glow is the retinted `CursorFollower`, plus one very subtle sky
-  radial behind the hero.
+- Borders and rules carry separation instead of shadows or gradients.
 
 ### Type scale
 
-- Hero name: `clamp(3rem, 11vw, 9rem)`, `leading-[0.86]`, `tracking-[-0.04em]`.
+- Hero name: `clamp(3rem, 9vw, 8rem)`, `leading-[0.92]`.
+- Manifesto: `clamp(2rem, 6vw, 5rem)`, `leading-[0.98]`.
 - Display headline: `clamp(2rem, 5vw, 4rem)`.
 - Section headline: `clamp(1.6rem, 3.2vw, 2.75rem)`.
 - Body: `text-sm sm:text-base`, `leading-relaxed`, `slate-300`/`slate-400`.
@@ -126,18 +153,14 @@ deleted once the new page renders, so no dead component remains.
 
 ### 1. Nav
 
-Fixed `top-0`, `z-50`, `bg-black/70`, `backdrop-blur`, bottom hairline.
-Left: `Renz De Arroz ®` linking to `/`. Center (`md+`): About, Experience, Work,
-Contact with scroll-spy underline. Right: `Résumé ↗` ghost button (opens
-`/resume.pdf` in a new tab) and a hamburger under `md`. Drawer: fixed
-full-screen panel, links + socials, `Escape` closes, body scroll locked while
-open, focus moved into the panel and returned to the trigger on close. Skip link
-to `#content` precedes the nav.
-
-Home scroll spy tracks `about`, `experience`, `work`, `contact`. On `/projects`
-the active link is `Work` and anchor links point to `/#work`. Scroll spy uses the
-existing `requestAnimationFrame`-free scroll listener approach with
-`passive: true`.
+Fixed `top-0`, `z-50`, fully opaque `bg-black`, bottom hairline — no backdrop
+blur, matching the reference's solid color band. Left: `Renz De Arroz ®`
+linking to `/`. Center (`md+`): About, Experience, Work, Contact with scroll-spy
+underline and a hover underline sweep. Right: `Résumé ↗` ghost button (opens
+`/resume.pdf` in a new tab) and a hamburger under `md`. A 1px `nav-progress`
+line tracks document scroll. Drawer: fixed full-screen opaque panel, links +
+socials, `Escape` closes, body scroll locked, focus moved into the panel and
+returned to the trigger. Skip link to `#content` precedes the nav.
 
 ### 2. Hero
 
@@ -147,61 +170,107 @@ existing `requestAnimationFrame`-free scroll listener approach with
   `aria-hidden`, clipped by `overflow-hidden`.
 - Micro row: `© 2026` left; `✳ OPEN TO WORK` pill right.
 - Headline: "I build reliable systems" white, "and intuitive interfaces"
-  `slate-500`, stacked to two or three lines.
-- Name block anchored bottom-left: `RENZ RENDEL` / `DE ARROZ`, display scale.
-- Floating card A (absolute right at `lg`, upper third; in normal flow above the
-  name below `lg`): Lucky 8 POS thumbnail, label row `✳ LUCKY 8 / POS System`,
-  links to `/projects#point-of-sale-system`.
-- Floating card B (absolute at `lg`, lower right; in normal flow below `lg`):
-  `RD` monogram tile, `Let's Talk`, name, `Software Engineer`, arrow →
-  `site.socials.linkedin` (or `mailto:` when `site.email` is set).
+  `slate-500`, revealed word by word from blur on load.
+- Name block anchored bottom-left: `RENZ RENDEL` / `DE ARROZ`, each line in an
+  `overflow-hidden` mask.
+- Floating card A (absolute right at `lg`): Lucky 8 POS thumbnail, label row
+  `✳ LUCKY 8 / POS SYSTEM`, links to `/projects#point-of-sale-system`.
+- Floating card B: `RD` monogram tile, `Let's Talk`, name, `Software Engineer`,
+  arrow → `site.socials.linkedin` (or `mailto:` when `site.email` is set).
 - Bottom-right micro cue: `Scroll to explore ↓`.
-- Cards use `next/image` with `priority` for card A only, explicit `sizes`.
 
-### 3. About
+### 3. Image strip
+
+Full-bleed, `border-t`, `overflow-x: auto` with hidden scrollbars. Five
+featured project screenshots at `clamp(13rem, 24vw, 26rem)`, every second card
+dropped 2.5rem. Each card links to `/projects#slug` and carries a label row of
+`✳ TITLE ... /TAG`. The track translates as the section crosses the viewport
+(0 → full overflow); under reduced motion the drift is skipped and the row
+remains swipeable, so no card becomes unreachable.
+
+### 4. Manifesto
+
+`✳ APPROACH`, then "I build systems that are practical, reliable, and easy to
+use." at `clamp(2rem, 6vw, 5rem)`, with "and easy to use." in `slate-500`. Fully
+derived from the About copy; every word sharpens in sequence on entry.
+
+### 5. About
 
 `id="about"`. `TagPill ✳ ABOUT`, then a mixed-weight display headline derived
 from existing copy. Two columns at `lg`:
 
 - Left (7/12): the three existing paragraphs, unchanged.
-- Right (5/12): three `surface` cards — **Focus** (one line from existing copy),
-  **Toolkit** (deduplicated union of `experiences[].techs` and
-  `projects[].tags`, capped at 12, as hairline chips), **Status** (`Open to
-  work`, résumé link).
+- Right (5/12): three `surface` cards — **Focus**, **Toolkit** (shared
+  `lib/toolkit` list as hairline chips), **Status** (`Open to work`, résumé
+  link).
 
-### 4. Experience
+### 6. Capabilities
+
+`id="services"`. `SectionHeading` with count 03. Three hairline rows, each
+`001/002/003` + capability title + one-line description + real stack chips +
+a project screenshot at `aspect-[16/10]`:
+
+| # | Title | Chips | Image |
+| --- | --- | --- | --- |
+| 001 | Full-stack web | Next.js, React, TypeScript, Supabase, PostgreSQL | Cogssy |
+| 002 | Mobile apps | Flutter, Dart, Firebase | PondStat |
+| 003 | Systems & tooling | Tauri, SQLite, Docker, Playwright, WebAssembly | Lucky 8 POS |
+
+Every chip is a technology actually used in the linked project or in
+`lib/experiences`; nothing is aspirational.
+
+### 7. Experience
 
 `id="experience"`. `SectionHeading` with count from `experiences.length`.
-Each row: `border-t hairline`, 12-col grid at `lg` — period (2), role + org +
+Each row: `border-t` hairline, 12-col grid at `lg` — period (2), role + org +
 description (7), techs (3, right-aligned). Whole row is a link when
-`experience.href` exists; otherwise static. Hover: `bg-white/[0.03]`, description
-`slate-300`, arrow translates. Mobile stacks period above title.
+`experience.href` exists. Hover: `bg-white/[0.02]`, period turns sky, arrow
+translates. Mobile stacks period above title.
 
-### 5. Selected Work
+### 8. Selected work
 
 `id="work"`. `SectionHeading` with count from `featuredProjects.length`.
 First featured project gets a full-width card, remaining projects sit in a
-2-column grid at `lg`. `WorkCard` anatomy: hairline border, index `01`, image
-(`aspect-[16/10]`, `object-cover`, slow scale on hover, sky ring), title + year
-row, description (clamped to 3 lines), tag chips, arrow. External
-`href` opens a new tab with `rel="noreferrer noopener"` and an `↗` icon.
-Cards without `href` are non-interactive and show no arrow.
-Below the grid: `VIEW FULL ARCHIVE (06) →` linking to `/projects`.
+2-column grid at `lg`. `WorkCard`: hairline border, index `01`, image
+(`aspect-[21/9]` wide, `aspect-[16/10]` grid), title + year row, description
+clamped to 3 lines, tag chips, arrow. Below the grid: an `ALL PROJECTS (06)`
+button — hairline box, label, solid `sky-400` arrow square — linking to
+`/projects`.
 
-### 6. Contact
+### 9. Process
+
+`id="process"`. Four cards in a `sm:grid-cols-2 lg:grid-cols-4` list:
+Understand, Architect, Build, Ship. Each card is a `surface` with a two-digit
+index, a sky icon, the step name and one short paragraph. At `lg` every second
+card drops 3.5rem, reproducing the reference's alternating heights.
+
+### 10. Marquee
+
+Auto-scrolling band of real toolkit items between Process and FAQ, paused on
+hover, edge-masked.
+
+### 11. FAQ
+
+`id="faq"`. `✳ FAQ` and a two-tone `COMMON / QUESTIONS` heading in the left
+column; five native `<details>` rows on the right. The `+` rotates 45° when
+open. Answers cover what is built, the stack, availability, working in an
+existing codebase, and how to get in touch — all from real material.
+
+### 12. Contact
 
 `id="contact"`. Mixed-weight display `LET'S WORK / TOGETHER`, one supporting
-sentence. Label/value grid, 2 columns at `sm`, 4 at `lg`; each cell is a link
-with `label` above and value below, `min-h-11`, hover turns sky. Cells come from
-`site` in order: Email (only when set), GitHub, LinkedIn, Facebook, Instagram,
-Résumé (PDF, new tab).
+sentence. Label/value grid, 2 columns at `sm`, 5 at `lg`; each cell is a link
+with `label` above and value below, hover turns sky. Cells come from `site` in
+order: Email (only when set), GitHub, LinkedIn, Facebook, Instagram, Résumé.
 
-### 7. Footer
+### 13. Footer
 
-Hairline top. Left: `Renz De Arroz ®`. Right: `© 2026`, `Built with Next.js`,
-`Back to top ↑` anchor to `#top`. Social icons with `aria-label`s.
+Hairline top. Statement column, then `NAVIGATION` and `ELSEWHERE` link columns
+(both work from `/` and `/projects`). Giant `Renz®` wordmark clipped at the
+bottom edge, then a black bar with `© 2026 · Built with Next.js`, social icons
+with `aria-label`s, and `Back to top ↑`.
 
-### 8. `/projects` archive
+### 14. `/projects` archive
 
 Header: `✳ ARCHIVE`, `FULL ARCHIVE (06)`, one-line description. Rows: hairline
 top, year (2), thumbnail (2), title/description/tags (8), arrow. Each row keeps
@@ -210,74 +279,99 @@ Nav and footer shared with home.
 
 ## Motion
 
-Implemented as a CSS-first layer with one small client primitive. No animation
-library; every effect is transform/opacity only.
+CSS-first, with four small client primitives. No animation library; every
+effect animates transform, opacity or filter only.
 
 - **Load choreography.** `.fade-in` with `--delay` staggers the hero micro-row,
-  headline, cards and scroll cue. The two name lines sit in `overflow-hidden`
-  `.mask-line` wrappers whose `.mask-line-inner` slides up 110%. Hero cards use
-  `.drift-in` (24px rise out of a 2deg tilt). The watermark scales from 1.06.
+  cards and scroll cue. The two name lines slide out of `overflow-hidden`
+  `.mask-line` wrappers (110% rise). Hero cards use `.drift-in` (24px rise out
+  of a 2deg tilt). The watermark scales from 1.06.
+- **Blur-to-sharp headlines.** `BlurText` splits a headline into `.blur-word`
+  spans; each transitions from `blur(14px)` + 14% downward offset to sharp,
+  staggered by 65ms. This is the reference's signature move and appears on the
+  hero intro and the manifesto.
 - **Scroll reveals.** `Reveal` (IntersectionObserver, adds `.is-visible` once)
   drives `.reveal` for blocks and `.reveal-group` for lists, where each
   `.reveal-item` cascades with `--i * 90ms`.
-- **Fail-safe gating.** The hidden state is scoped to `html.js`, set by an
+- **Horizontal drift.** `ImageStrip` maps the section's scroll progress to a
+  `translate3d` on the track, from 0 to the full overflow width, throttled with
+  `requestAnimationFrame`.
+- **In-frame parallax.** `.parallax img` uses `animation-timeline: view()` over
+  `cover 0% → 100%`, translating −5% → 5% at 1.1 scale inside an
+  `overflow-hidden` frame. Progressive enhancement: engines without scroll
+  timelines keep a static, correctly framed image.
+- **Alternating heights.** `.stagger-cards` offsets even children with
+  `margin-top` (not `transform`), so it composes with the reveal transform.
+- **Fail-safe gating.** Every hidden state is scoped to `html.js`, set by an
   inline head script only when motion is allowed. Without JavaScript, or under
-  reduced motion, every element renders fully visible.
-- **Ambient motion.** A real-data marquee (`lib/toolkit`) between Work and
-  Contact, paused on hover; a 1px nav scroll-progress line; a masked digit roll
-  on section counters (`02`, `05`, `06`).
+  reduced motion, all content renders visible and sharp.
+- **Ambient motion.** The toolkit marquee; a 1px nav scroll-progress line; a
+  masked digit roll on section counters.
 - **Hover.** `hover-lift` raises cards 2px, `image-pan` pans and scales
-  thumbnails over 700ms, `link-sweep` draws an underline, `Magnetic` pulls
-  discrete arrow buttons a few pixels toward the pointer.
+  thumbnails, `link-sweep` draws an underline, `Magnetic` pulls discrete arrow
+  buttons a few pixels toward the pointer.
 - **Page transitions.** `app/template.tsx` replays an opacity-only `page-in` on
   every navigation. Opacity-only so the fixed nav and `PageFrame` are not
   re-parented by a transformed ancestor.
 - **Cursor.** The glow follows the pointer and scales to 1.55 over interactive
   elements; a small sky dot trails with easing. Hidden under `(hover: none)`.
-- Everything sits inside `@media (prefers-reduced-motion: no-preference)`.
+- Everything sits inside `@media (prefers-reduced-motion: no-preference)`;
+  reduced motion explicitly resets `.reveal`, `.reveal-item`, `.blur-word`,
+  `.digit-inner`, the marquee, and the strip transform.
 
 ## Accessibility
 
 - One `h1` per page (hero name on home, `Full Archive` on `/projects`).
 - Landmarks: `header`, `nav aria-label="Sections"`, `main#content`, `footer`.
 - Skip link first in DOM, visible on focus.
-- Focus rings: 2px `sky-300`, offset 4px, inherited from existing base rules.
-- Interactive targets ≥ 44px (`min-h-11`).
-- Decorative watermark, ticks, and frame are `aria-hidden` and untabbable.
+- Focus rings: 2px `sky-300`, offset 4px.
+- Interactive targets ≥ 44px where they are standalone (`min-h-11`); inline
+  text links keep their natural line box.
+- Decorative watermark, ticks, frame and wordmark are `aria-hidden` and
+  untabbable.
 - Drawer: `aria-expanded`, `aria-controls`, `role="dialog"` `aria-modal`,
   `Escape` close, focus trap, scroll lock.
+- `BlurText` exposes one `sr-only` sentence and marks the animated word spans
+  `aria-hidden`, so screen readers never hear fragmented words.
+- FAQ uses native `<details>`/`<summary>`: keyboard-operable and announced
+  without extra ARIA.
 - Images use descriptive alt text (`${title} screenshot`); the monogram tile is
   decorative.
 - Color contrast: body text `slate-300` on black (≈10:1); labels use
-  `slate-400` (≈5.7:1), never `slate-500` for small text.
+  `slate-400` (≈5.7:1). `slate-500` is used only at display sizes.
 
 ## Performance
 
 - No new runtime dependencies. `lucide-react` icons only.
-- `next/image` everywhere: `priority` for hero card and first work card, lazy for
-  the rest, explicit `sizes` per breakpoint.
-- `PageFrame` and grid lines are CSS background images, zero DOM cost beyond a
-  single element.
-- Intentionality: no scroll listeners beyond the nav, no layout thrash, no
-  animation of layout properties.
+- `next/image` everywhere: `priority` for the hero card, lazy for the rest,
+  explicit `sizes` per breakpoint.
+- `PageFrame` and grid lines are CSS background images.
+- Two scroll listeners (nav, image strip), both `passive` and
+  `requestAnimationFrame`-throttled; no layout-property animation.
 
 ## Verification
 
-1. `npm run lint` and `npm run build` pass.
-2. `curl` both routes for 200; confirm canonical/OG tags and JSON-LD unchanged.
-3. Manual checks at 375, 768, 1280, 1920: no horizontal scroll, hero readable,
-   cards stack, drawer works.
-4. Keyboard walk: skip link → nav → sections → drawer → footer, all focus states
-   visible.
-5. `prefers-reduced-motion: reduce`: no entrance animation, content visible.
-6. Archive anchors (`/projects#point-of-sale-system`) scroll to the right row.
+1. `npx tsc --noEmit`, `npm run lint` and `npm run build` pass.
+2. Headless Chrome over CDP at 1280×900, 1920×1080, 768×1024 and 375×812:
+   no horizontal overflow, zero console/hydration errors.
+3. Full-page scroll: every `.reveal` and `.reveal-item` reaches opacity 1;
+   all `.blur-word` spans end sharp.
+4. Image strip transform advances from ~0 to its overflow width across scroll.
+5. `.parallax img` reports `animation-name: parallax-img` with a `view()`
+   timeline; even process cards sit 56px lower than odd ones.
+6. FAQ `<details>` opens and its answer is visible.
+7. `prefers-reduced-motion: reduce`: no `js` class, all reveals/items/words
+   visible and sharp, marquee and strip animation off, no parallax animation.
+8. Archive anchors (`/projects#point-of-sale-system`) still resolve.
 
 ## Risks
 
 - Hero overlap: oversized name plus floating cards can collide between 768 and
-  1024px. Mitigation: cards are absolutely positioned only at `lg`, below that
+  1024px. Mitigation: cards are absolutely positioned only at `lg`; below that
   they render in normal flow under the name.
-- Inter Tight metrics differ from Inter; display sizes are `clamp()`-based so
+- Scroll-linked motion can feel heavy on low-end devices. Mitigation: transform
+  only, rAF-throttled, and fully disabled under reduced motion.
+- `filter: blur()` on 18 words at once is the most expensive effect here; it
+  runs once per section and only while entering.
+- Inter Tight metrics differ from Inter; display sizes are `clamp()`-based, so
   wrapping is verified per breakpoint rather than assumed.
-- Removing the sidebar changes scroll-spy behaviour; nav spy is rewritten and
-  covered by the keyboard walk.
