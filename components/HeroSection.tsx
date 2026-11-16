@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowUpRight, Asterisk } from "lucide-react";
+import { BlurText } from "./BlurText";
 import { TagPill } from "./TagPill";
 import { featuredProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
@@ -69,7 +70,7 @@ function TalkCard() {
 
 export function HeroSection() {
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden px-6 pb-10 pt-24 sm:px-10 lg:px-16">
+    <section className="relative isolate mx-auto flex min-h-[100svh] w-full max-w-[80rem] flex-col overflow-hidden px-6 pb-10 pt-24 sm:px-10 lg:px-16">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -top-10 left-1/2 -z-10 -translate-x-1/2 select-none"
@@ -85,13 +86,12 @@ export function HeroSection() {
       </div>
 
       <div className="flex flex-1 flex-col justify-center py-12">
-        <p
-          className="fade-in display max-w-4xl text-[clamp(2rem,5vw,4rem)] font-semibold lg:max-w-[52%]"
-          style={delay(100)}
-        >
-          <span className="text-white">I build reliable systems </span>
-          <span className="text-slate-500">and intuitive interfaces</span>
-        </p>
+        <BlurText
+          text="I build reliable systems and intuitive interfaces"
+          mutedFrom={4}
+          delay={100}
+          className="display max-w-4xl text-[clamp(2rem,5vw,4rem)] font-semibold text-white lg:max-w-[52%]"
+        />
       </div>
 
       <div className="grid w-full max-w-sm gap-3 md:max-w-xl md:grid-cols-2 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-16 lg:w-72 lg:max-w-none lg:grid-cols-1 lg:content-start lg:gap-4 lg:pt-24">

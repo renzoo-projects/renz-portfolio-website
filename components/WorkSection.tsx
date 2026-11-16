@@ -51,12 +51,14 @@ export function WorkSection() {
         <Reveal>
           <Link
             href="/projects"
-            className="hairline-t mt-10 flex items-center justify-between py-5 text-slate-300 transition-colors hover:text-sky-300"
+            className="group mt-10 inline-flex items-center gap-3 border border-white/10 bg-white/[0.03] py-1.5 pl-4 pr-1.5 transition-colors hover:border-sky-400/50"
           >
-            <span className="label">
-              View full archive ({String(projects.length).padStart(2, "0")})
+            <span className="label text-white transition-colors group-hover:text-sky-300">
+              All projects ({String(projects.length).padStart(2, "0")})
             </span>
-            <ArrowUpRight size={16} aria-hidden="true" />
+            <span className="grid size-8 place-items-center bg-sky-400 text-black transition-colors group-hover:bg-sky-300">
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </span>
           </Link>
         </Reveal>
       </div>

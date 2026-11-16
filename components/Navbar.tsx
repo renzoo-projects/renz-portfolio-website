@@ -130,7 +130,7 @@ export function Navbar() {
         Skip to content
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black">
         <div className="flex h-16 items-center justify-between px-6 sm:px-10 lg:px-16">
           <Link href="/" className="text-sm font-medium tracking-tight text-white">
             Renz De Arroz <span className="text-slate-400">®</span>
@@ -206,7 +206,7 @@ export function Navbar() {
           aria-modal="true"
           aria-label="Menu"
           tabIndex={-1}
-          className="fixed inset-0 z-40 flex flex-col justify-between bg-black/95 px-6 pb-10 pt-24 backdrop-blur-md outline-none md:hidden"
+          className="fixed inset-0 z-40 flex flex-col justify-between bg-black px-6 pb-10 pt-24 outline-none md:hidden"
         >
           <ul>
             {navItems.map((item) => (
