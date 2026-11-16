@@ -35,7 +35,10 @@
     );
   }
   .frame-ticks {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='25'%3E%3Cpath d='M12.5 8v9M8 12.5h9' stroke='rgba(255,255,255,0.18)' stroke-width='1'/%3E%3C/svg%3E");
+    /* One ~18px registration mark per frame column. The SVG is authored at the
+       tile's natural size so the marks stay small instead of being stretched
+       into 100px crosses over the type. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='168'%3E%3Cpath d='M144 75v18M135 84h18' stroke='rgba(255,255,255,0.18)' stroke-width='1'/%3E%3C/svg%3E");
     background-size: 25% 25%;
   }
 

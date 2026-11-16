@@ -38,7 +38,7 @@ Success means:
 | Reference element | Our adaptation |
 | --- | --- |
 | Full-bleed hero portrait | Typography-led hero: oversized name over a hairline grid with a ghosted watermark |
-| Hairline grid + `+` crosshair ticks | Viewport-fixed `PageFrame` overlay, `aria-hidden`, pure CSS |
+| Hairline grid + `+` crosshair ticks | Viewport-fixed `PageFrame` overlay, `aria-hidden`, pure CSS. Ticks share the grid's 1152px box and render at ~18px, one per column, so they never stretch over the type |
 | Solid color nav bar | Fully opaque black bar; no translucency or backdrop blur |
 | Floating project thumbnail card | Featured project (Lucky 8 POS) mini-card linking into the archive |
 | Black "Let's Talk" card | Same card, `RD` monogram, name, `Software Engineer`, arrow link |
@@ -168,7 +168,9 @@ returned to the trigger. Skip link to `#content` precedes the nav.
 
 - Ghost watermark `RENZ`, `text-[22vw]`, `white/[0.03]`, `select-none`,
   `aria-hidden`, clipped by `overflow-hidden`.
-- Micro row: `© 2026` left; `✳ OPEN TO WORK` pill right.
+- Micro row: `© 2026` then `✳ OPEN TO WORK`. Split left/right at `sm`; at `lg`
+  the pair packs left (`w-fit`) so the floating cards own the right rail and
+  can never cover the pill.
 - Headline: "I build reliable systems" white, "and intuitive interfaces"
   `slate-500`, revealed word by word from blur on load.
 - Name block anchored bottom-left: `RENZ RENDEL` / `DE ARROZ`, each line in an

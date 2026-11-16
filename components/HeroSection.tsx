@@ -80,9 +80,12 @@ export function HeroSection() {
         </span>
       </span>
 
-      <div className="fade-in flex items-center justify-between">
-        <p className="label">© 2026</p>
-        <TagPill>Open to work</TagPill>
+      {/* At lg the project cards float in the right rail, so the meta row
+          stacks on the left (and shrinks to its content) instead of putting
+          the pill underneath the cards. */}
+      <div className="fade-in relative flex items-center justify-between gap-3 lg:w-fit lg:justify-start">
+        <p className="label shrink-0">© 2026</p>
+        <TagPill className="shrink-0">Open to work</TagPill>
       </div>
 
       <div className="flex flex-1 flex-col justify-center py-12">
