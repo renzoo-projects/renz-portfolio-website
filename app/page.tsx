@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { AboutSection } from "@/components/AboutSection";
 import { CapabilityRows } from "@/components/CapabilityRows";
 import { ContactSection } from "@/components/ContactSection";
-import { CursorFollower } from "@/components/CursorFollower";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { FaqSection } from "@/components/FaqSection";
 import { HeroSection } from "@/components/HeroSection";
@@ -54,7 +53,6 @@ export default function Home() {
         }}
       />
 
-      <CursorFollower />
       <PageFrame />
       <Navbar />
 

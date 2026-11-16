@@ -57,7 +57,7 @@ Success means:
 ## Architecture
 
 Server components by default. Client components only where interaction
-requires it: `Navbar` (scroll spy + mobile drawer), `CursorFollower`,
+requires it: `Navbar` (scroll spy + mobile drawer),
 `Reveal`/`BlurText` (IntersectionObserver), `ImageStrip` (scroll-linked drift),
 and `Magnetic` (pointer tracking).
 
@@ -85,7 +85,6 @@ and `Magnetic` (pointer tracking).
 | `BlurText` | client | Splits a headline into words and sharpens them on entry |
 | `Reveal` | client | Adds `.is-visible` once, driving block or staggered-list reveals |
 | `Magnetic` | client | Pulls arrow buttons toward the pointer |
-| `CursorFollower` | client | Sky spotlight + trailing dot |
 | `ProjectsArchive` | server | Archive page body |
 
 ### Data
@@ -326,8 +325,8 @@ effect animates transform, opacity or filter only.
 - **Page transitions.** `app/template.tsx` replays an opacity-only `page-in` on
   every navigation. Opacity-only so the fixed nav and `PageFrame` are not
   re-parented by a transformed ancestor.
-- **Cursor.** The glow follows the pointer and scales to 1.55 over interactive
-  elements; a small sky dot trails with easing. Hidden under `(hover: none)`.
+- **Cursor.** Native cursor only; the former sky glow + trailing dot was
+  removed. `Magnetic` still nudges discrete arrow buttons toward the pointer.
 - Everything sits inside `@media (prefers-reduced-motion: no-preference)`;
   reduced motion explicitly resets `.reveal`, `.reveal-item`, `.blur-word`,
   `.digit-inner`, the marquee, and the strip transform.

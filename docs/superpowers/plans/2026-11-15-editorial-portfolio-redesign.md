@@ -4,7 +4,7 @@
 
 **Goal:** Rebuild renzdearroz.com's homepage and `/projects` archive as an all-dark editorial portfolio with a typography-led hero, hairline grid chrome, and mixed-weight display type, preserving all existing content, metadata, and SEO.
 
-**Architecture:** A fixed `Navbar` + `PageFrame` chrome wraps server-rendered stacked sections (`Hero`, `About`, `Experience`, `Work`, `Contact`, `Footer`). Only `Navbar` and `CursorFollower` are client components. Content stays in the existing `lib/` modules; counts are derived at render time.
+**Architecture:** A fixed `Navbar` + `PageFrame` chrome wraps server-rendered stacked sections (`Hero`, `About`, `Experience`, `Work`, `Contact`, `Footer`). Only `Navbar` and the motion helpers are client components. Content stays in the existing `lib/` modules; counts are derived at render time.
 
 **Tech Stack:** Next.js 15 App Router, React 19, TypeScript, Tailwind CSS v4, `lucide-react`, `next/font` (Inter + Inter Tight), `next/image`.
 
@@ -44,7 +44,7 @@
 | `components/ProjectsArchive.tsx` | create | Archive body |
 | `components/ProjectsClientShell.tsx` | delete | Replaced by `ProjectsArchive` |
 | `components/ProjectsSection.tsx` | delete | Replaced by `WorkSection` |
-| `components/CursorFollower.tsx` | modify | Sky tint, scoped behind hero |
+| `components/CursorFollower.tsx` | delete | Custom cursor dropped; the native pointer is used |
 | `app/page.tsx` | rewrite | Section assembly |
 | `app/projects/page.tsx` | modify | Use `ProjectsArchive` |
 | `lib/site.ts` | modify | Optional `email` field |
@@ -232,29 +232,15 @@ git commit -m "feat: rebuild navbar with fixed bar, scroll spy, and mobile drawe
 
 ---
 
-### Task 4: Retint the cursor glow
+### Task 4: Drop the custom cursor
+
+**Superseded.** The sky spotlight + trailing dot was removed after review: the
+site now uses the native pointer everywhere, and `components/CursorFollower.tsx`
+no longer exists. Skip the steps below.
 
 **Files:**
-- Modify: `components/CursorFollower.tsx`
-
-**Interfaces:**
-- Consumes: nothing.
-- Produces: `CursorFollower()` — unchanged signature, now sky-tinted and reduced in size.
-
-- [ ] **Step 1: Retint and resize**
-
-Change the radial gradient to `radial-gradient(circle, rgba(56,189,248,0.16) 0%, rgba(14,165,233,0.08) 45%, transparent 75%)`, size to `h-[34rem] w-[34rem]`, and opacity target from `0.85` to `0.6`. Keep the existing hover/pointer media-query guard, the rAF throttle, the `pointer-events-none fixed` positioning, and the `-z-10` stacking.
-
-- [ ] **Step 2: Verify on the hero**
-
-Run `npm run dev`, move the pointer over the hero, and confirm the glow is visible but does not wash out the grid lines or the display type.
-
-- [ ] **Step 3: Commit**
-
-```bash
-git add components/CursorFollower.tsx
-git commit -m "feat: retint cursor glow to the sky accent"
-```
+- Delete: `components/CursorFollower.tsx`
+- Modify: `app/page.tsx`
 
 ---
 
@@ -447,7 +433,7 @@ git commit -m "feat: add contact grid, footer, and optional contact email"
 - Delete: `components/ProjectsSection.tsx`
 
 **Interfaces:**
-- Consumes: `PageFrame`, `Navbar`, `HeroSection`, `AboutSection`, `ExperienceSection`, `WorkSection`, `ContactSection`, `SiteFooter`, `CursorFollower`.
+- Consumes: `PageFrame`, `Navbar`, `HeroSection`, `AboutSection`, `ExperienceSection`, `WorkSection`, `ContactSection`, `SiteFooter`.
 - Produces: the `/` route.
 
 - [ ] **Step 1: Replace the layout**
@@ -456,7 +442,6 @@ Keep `metadata`, `structuredData`, and the `<script type="application/ld+json">`
 
 ```tsx
 <div id="top" className="relative isolate min-h-screen bg-black text-white">
-  <CursorFollower />
   <PageFrame />
   <Navbar />
   <main id="content">
