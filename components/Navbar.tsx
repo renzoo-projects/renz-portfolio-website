@@ -14,12 +14,21 @@ import {
 } from "lucide-react";
 import { site } from "@/lib/site";
 
-const navItems = [
-  { label: "About", id: "about" },
-  { label: "Experience", id: "experience" },
-  { label: "Work", id: "work" },
-  { label: "Contact", id: "contact" },
-] as const;
+type Tab =
+  | { label: string; kind: "section"; id: string }
+  | { label: string; kind: "route"; href: string };
+
+const tabs: readonly Tab[] = [
+  { label: "About", kind: "section", id: "about" },
+  { label: "Experience", kind: "section", id: "experience" },
+  { label: "Work", kind: "section", id: "work" },
+  { label: "Archive", kind: "route", href: "/projects" },
+  { label: "Contact", kind: "section", id: "contact" },
+];
+
+const sectionIds = tabs.flatMap((tab) =>
+  tab.kind === "section" ? [tab.id] : [],
+);
 
 const socials = [
   { label: "GitHub profile", href: site.socials.github, Icon: Github },
@@ -32,7 +41,7 @@ export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [activeSection, setActiveSection] = useState<string>(
-    isHome ? navItems[0].id : "work",
+    isHome ? sectionIds[0] : "",
   );
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -40,17 +49,17 @@ export function Navbar() {
 
   useEffect(() => {
     if (!isHome) {
-      setActiveSection("work");
+      setActiveSection("");
       return;
     }
 
     const handleScroll = () => {
       const marker = window.innerHeight * 0.35;
-      let nextSection: string = navItems[0].id;
+      let nextSection: string = sectionIds[0];
 
-      for (const item of navItems) {
-        const el = document.getElementById(item.id);
-        if (el && el.getBoundingClientRect().top <= marker) nextSection = item.id;
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= marker) nextSection = id;
       }
 
       setActiveSection(nextSection);
@@ -101,7 +110,7 @@ export function Navbar() {
     document.addEventListener("keydown", handleKeyDown);
     panelRef.current?.focus();
 
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const handleDesktop = () => {
       if (desktop.matches) setOpen(false);
     };
@@ -119,7 +128,17 @@ export function Navbar() {
     triggerRef.current?.focus();
   };
 
-  const hrefFor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+  const hrefFor = (tab: Tab) =>
+    tab.kind === "section"
+      ? isHome
+        ? `#${tab.id}`
+        : `/#${tab.id}`
+      : tab.href;
+
+  const isTabActive = (tab: Tab) =>
+    tab.kind === "section"
+      ? activeSection === tab.id
+      : pathname.startsWith("/projects");
 
   return (
     <>
@@ -142,23 +161,29 @@ export function Navbar() {
               {site.name} <span className="text-slate-400">®</span>
             </Link>
 
-            <nav aria-label="Sections" className="hidden justify-self-center md:block">
+            <nav aria-label="Sections" className="hidden justify-self-center lg:block">
               <ul className="flex items-center gap-8">
-                {navItems.map((item) => {
-                  const active = activeSection === item.id;
+                {tabs.map((tab) => {
+                  const active = isTabActive(tab);
 
                   return (
-                    <li key={item.id}>
+                    <li key={tab.label}>
                       <Link
-                        href={hrefFor(item.id)}
-                        aria-current={active ? "location" : undefined}
+                        href={hrefFor(tab)}
+                        aria-current={
+                          active
+                            ? tab.kind === "section"
+                              ? "location"
+                              : "page"
+                            : undefined
+                        }
                         className={`label relative py-2 transition-colors ${
                           active
                             ? "text-sky-300"
                             : "link-sweep text-slate-400 hover:text-white"
                         }`}
                       >
-                        {item.label}
+                        {tab.label}
                         {active ? (
                           <span className="absolute inset-x-0 -bottom-px h-px bg-sky-300" />
                         ) : null}
@@ -169,7 +194,7 @@ export function Navbar() {
               </ul>
             </nav>
 
-            <div className="flex items-center justify-self-end gap-2">
+            <div className="col-start-3 flex items-center justify-self-end gap-2">
               <a
                 href="/resume.pdf"
                 target="_blank"
@@ -188,7 +213,7 @@ export function Navbar() {
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label="Toggle menu"
-                className="flex size-11 items-center justify-center text-white transition-colors hover:text-sky-300 md:hidden"
+                className="flex size-11 items-center justify-center text-white transition-colors hover:text-sky-300 lg:hidden"
               >
                 {open ? (
                   <X size={20} aria-hidden="true" />
@@ -213,17 +238,18 @@ export function Navbar() {
           aria-modal="true"
           aria-label="Menu"
           tabIndex={-1}
-          className="fixed inset-0 z-40 flex flex-col justify-between bg-black px-6 pb-10 pt-24 outline-none md:hidden"
+          className="fixed inset-0 z-40 flex flex-col justify-between bg-black px-6 pb-10 pt-24 outline-none lg:hidden"
         >
           <ul>
-            {navItems.map((item) => (
-              <li key={item.id}>
+            {tabs.map((tab) => (
+              <li key={tab.label}>
                 <Link
-                  href={hrefFor(item.id)}
+                  href={hrefFor(tab)}
                   onClick={closeMenu}
+                  aria-current={isTabActive(tab) ? "page" : undefined}
                   className="flex items-center justify-between border-b border-white/10 py-4 text-3xl font-medium tracking-tight text-white transition-colors hover:text-sky-300"
                 >
-                  {item.label}
+                  {tab.label}
                   <ArrowUpRight size={20} aria-hidden="true" className="text-slate-500" />
                 </Link>
               </li>
