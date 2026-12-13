@@ -1,12 +1,12 @@
 import type { StaticImageData } from "next/image";
-import lucky8Image from "@/public/images/Lucky8-Coffee-POS.webp";
+import arrozPosImage from "@/public/images/ARROZ-POS.webp";
 import cogssyImage from "@/public/images/Cogssy.webp";
 import laundryImage from "@/public/images/Laundry-Management-System.webp";
 import pondStatImage from "@/public/images/PondStat.webp";
 import pathfindingImage from "@/public/images/Pathfinding-Visualizer.webp";
 import portfolioImage from "@/public/images/Personal-Portfolio-Website.webp";
 
-export type ProjectCategory = "client" | "personal";
+export type ProjectCategory = "startup" | "personal";
 
 export type Project = {
   title: string;
@@ -22,15 +22,25 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Point of Sale System",
-    slug: "point-of-sale-system",
+    title: "ARROZ POS",
+    slug: "arroz-pos",
     description:
-      "A point-of-sale system and owners' dashboard built for a cafe. The till keeps taking orders even when the internet goes down, then syncs everything to the cloud once it reconnects. Owners get sales reports and full control of the menu from any browser.",
+      "An offline-first point-of-sale and back-office platform I founded for cafés, restaurants, retail stores, and service businesses. Ships three installable apps from one codebase—register, kitchen display, and owner manager—with AI supplier receipt scanning, recipe-based inventory, multi-branch reports, and cloud sync.",
     year: "2026",
-    category: "client",
-    tags: ["Tauri", "Next.js", "React", "TypeScript", "Supabase", "SQLite", "Docker", "Tailwind CSS"],
+    category: "startup",
+    tags: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Cloudflare Workers",
+      "Neon Postgres",
+      "IndexedDB",
+      "Capacitor",
+    ],
     featured: true,
-    image: lucky8Image,
+    href: "https://arrozpos.com/",
+    image: arrozPosImage,
   },
   {
     title: "Cogssy",
@@ -95,8 +105,8 @@ export const projects: Project[] = [
 
 export const featuredProjects = projects.filter((project) => project.featured);
 
-export const clientProjects = projects.filter(
-  (project) => project.category === "client",
+export const startupProjects = projects.filter(
+  (project) => project.category === "startup",
 );
 
 export const personalProjects = projects.filter(

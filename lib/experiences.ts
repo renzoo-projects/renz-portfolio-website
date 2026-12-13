@@ -9,6 +9,24 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
+    period: "2026 - Present",
+    title: "Founder & Lead Engineer",
+    organization: "ARROZ IT Solutions",
+    href: "https://arrozpos.com/",
+    description:
+      "Founded and lead ARROZ IT Solutions, building ARROZ POS—a point-of-sale and inventory platform helping cafés, restaurants, and local shops across Iloilo City run daily operations with ease. Designed to keep selling even without internet, it brings checkout, kitchen orders, stock tracking, and owner reports together in one system. Lead product direction, development, hardware setup, and hands-on customer onboarding.",
+    techs: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Cloudflare Workers",
+      "Neon Postgres",
+      "Capacitor",
+      "Vitest",
+    ],
+  },
+  {
     period: "2026",
     title: "Software Engineer Intern",
     organization: "Prometheus Enterprises",

@@ -8,8 +8,8 @@ import { featuredProjects, projects } from "@/lib/projects";
 
 const index = (i: number) => ({ "--i": i }) as CSSProperties;
 
-const featuredClient = featuredProjects.filter(
-  (project) => project.category === "client",
+const featuredStartup = featuredProjects.filter(
+  (project) => project.category === "startup",
 );
 const featuredPersonal = featuredProjects.filter(
   (project) => project.category === "personal",
@@ -44,10 +44,10 @@ export function WorkSection() {
 
         <Reveal variant="group" className="mt-12 space-y-12">
           <div>
-            <GroupHeading label="Client projects" count={featuredClient.length} />
+            <GroupHeading label="Startup" count={featuredStartup.length} />
 
             <div className="mt-5 space-y-4">
-              {featuredClient.map((project, i) => (
+              {featuredStartup.map((project, i) => (
                 <div key={project.slug} className="reveal-item" style={index(i + 1)}>
                   <WorkCard
                     project={project}
@@ -74,7 +74,7 @@ export function WorkSection() {
                 >
                   <WorkCard
                     project={project}
-                    index={featuredClient.length + i + 1}
+                    index={featuredStartup.length + i + 1}
                     layout="grid"
                   />
                 </div>

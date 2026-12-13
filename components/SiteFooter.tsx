@@ -14,11 +14,11 @@ const navigation = [
   { label: "Work", href: "/#work" },
   { label: "Archive", href: "/projects" },
   { label: "Process", href: "/#process" },
-  { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/#contact" },
 ];
 
 const profiles = [
+  { label: "ARROZ POS", href: "https://arrozpos.com/" },
   { label: "GitHub", href: site.socials.github },
   { label: "LinkedIn", href: site.socials.linkedin },
   { label: "Facebook", href: site.socials.facebook },
@@ -40,10 +40,10 @@ export function SiteFooter() {
           <div className="lg:col-span-6">
             <p className="max-w-sm text-sm leading-relaxed text-slate-300">
               <span className="text-white">
-                Open to full-time roles and freelance projects.
+                Founder &amp; Lead Engineer at ARROZ IT Solutions.
               </span>{" "}
-              The fastest way to reach me is a message on any of the links
-              below.
+              Open to software engineering roles, freelance builds, and product
+              collaborations.
             </p>
 
             {site.email ? (
@@ -108,7 +108,7 @@ export function SiteFooter() {
       </div>
 
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 py-5">
-        <p className="label">© 2026 · Built with Next.js</p>
+        <p className="label">© 2026</p>
 
         <ul className="flex items-center">
           {socials.map(({ label, href, Icon }) => (

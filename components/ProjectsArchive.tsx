@@ -9,9 +9,9 @@ import { Reveal } from "./Reveal";
 import { SiteFooter } from "./SiteFooter";
 import { TagPill } from "./TagPill";
 import {
-  clientProjects,
   personalProjects,
   projects,
+  startupProjects,
   type Project,
 } from "@/lib/projects";
 
@@ -20,9 +20,9 @@ const byYear = (list: Project[]) =>
 
 const groups = [
   {
-    id: "client-projects",
-    label: "Client projects",
-    items: byYear(clientProjects),
+    id: "startup",
+    label: "Startup",
+    items: byYear(startupProjects),
   },
   {
     id: "personal-projects",
@@ -135,7 +135,7 @@ export function ProjectsArchive() {
 
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-400">
                 Every project I&apos;ve shipped and kept around to talk about,
-                from a client point-of-sale system to personal tools.
+                from my startup ARROZ POS to personal tools.
               </p>
             </header>
           </Reveal>

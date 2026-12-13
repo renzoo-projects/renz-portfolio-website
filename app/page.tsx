@@ -3,19 +3,17 @@ import { AboutSection } from "@/components/AboutSection";
 import { CapabilityRows } from "@/components/CapabilityRows";
 import { ContactSection } from "@/components/ContactSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
-import { FaqSection } from "@/components/FaqSection";
 import { HeroSection } from "@/components/HeroSection";
 import { ImageStrip } from "@/components/ImageStrip";
 import { ManifestoSection } from "@/components/ManifestoSection";
-import { Marquee } from "@/components/Marquee";
 import { Navbar } from "@/components/Navbar";
 import { PageFrame } from "@/components/PageFrame";
 import { ProcessCards } from "@/components/ProcessCards";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ToolkitGrid } from "@/components/ToolkitGrid";
 import { WorkSection } from "@/components/WorkSection";
 import { featuredProjects, projects } from "@/lib/projects";
 import { site } from "@/lib/site";
-import { toolkit } from "@/lib/toolkit";
 
 export const metadata: Metadata = {
   alternates: {
@@ -28,9 +26,17 @@ const structuredData = {
   "@type": "Person",
   name: site.name,
   url: site.url,
-  jobTitle: "Software Engineer",
+  jobTitle: "Founder & Lead Engineer",
   description: site.description,
-  knowsAbout: ["React", "Next.js", "Node.js", "Firebase", "SQL"],
+  knowsAbout: [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Cloudflare Workers",
+    "PostgreSQL",
+    "Capacitor",
+    "Flutter",
+  ],
   mainEntityOfPage: site.url,
   hasPart: projects.map((project) => ({
     "@type": "CreativeWork",
@@ -65,8 +71,7 @@ export default function Home() {
         <ExperienceSection />
         <WorkSection />
         <ProcessCards />
-        <Marquee items={toolkit} />
-        <FaqSection />
+        <ToolkitGrid />
         <ContactSection />
       </main>
 

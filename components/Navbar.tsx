@@ -40,9 +40,7 @@ const socials = [
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const [activeSection, setActiveSection] = useState<string>(
-    isHome ? sectionIds[0] : "",
-  );
+  const [activeSection, setActiveSection] = useState<string>("");
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -55,7 +53,7 @@ export function Navbar() {
 
     const handleScroll = () => {
       const marker = window.innerHeight * 0.35;
-      let nextSection: string = sectionIds[0];
+      let nextSection = "";
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -149,7 +147,7 @@ export function Navbar() {
         Skip to content
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/85 backdrop-blur-md">
         <div className="px-6 sm:px-10 lg:px-16">
           {/* Same 1152px frame as the sections; 1fr columns keep the links
               optically centred no matter how long the name gets. */}
@@ -158,7 +156,7 @@ export function Navbar() {
               href="/"
               className="justify-self-start whitespace-nowrap text-sm font-medium tracking-tight text-white"
             >
-              {site.name} <span className="text-slate-400">®</span>
+              {site.name}
             </Link>
 
             <nav aria-label="Sections" className="hidden justify-self-center lg:block">

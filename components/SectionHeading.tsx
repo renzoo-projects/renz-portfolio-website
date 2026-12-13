@@ -20,10 +20,17 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <Reveal className={className}>
-      <TagPill>{label}</TagPill>
+    <Reveal
+      className={`grid gap-6 lg:grid-cols-12 lg:gap-x-10${
+        className ? ` ${className}` : ""
+      }`}
+    >
+      <div className="lg:col-span-3 lg:pt-2">
+        <TagPill>{label}</TagPill>
+      </div>
 
-      <h2 className="display mt-6 text-[clamp(1.6rem,3.2vw,2.75rem)] font-semibold text-white">
+      <div className="lg:col-span-9">
+      <h2 className="display text-[clamp(1.6rem,3.2vw,2.75rem)] font-semibold text-white">
         {title}
         {count !== undefined ? (
           <span className="ml-2 align-super font-sans text-xs font-normal tracking-widest text-slate-400">
@@ -43,6 +50,7 @@ export function SectionHeading({
           {description}
         </p>
       ) : null}
+      </div>
     </Reveal>
   );
 }

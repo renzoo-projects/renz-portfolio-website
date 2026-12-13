@@ -24,14 +24,19 @@ export default function OpenGraphImage() {
           fontFamily: "Arial, sans-serif",
         }}
       >
-        <div style={{ fontSize: 28, color: "#7dd3fc", letterSpacing: 4 }}>PORTFOLIO</div>
+        <div style={{ fontSize: 28, color: "#7dd3fc", letterSpacing: 4 }}>
+          FOUNDER &amp; LEAD ENGINEER
+        </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
           <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.04 }}>{site.name}</div>
           <div style={{ maxWidth: 860, fontSize: 32, lineHeight: 1.35, color: "#cbd5e1" }}>
-            Full-stack developer building practical, user-centered systems.
+            Founder of ARROZ IT Solutions, building reliable web, mobile, and offline-first POS
+            systems.
           </div>
         </div>
-        <div style={{ fontSize: 24, color: "#94a3b8" }}>React / Next.js / Node.js / Firebase / SQL</div>
+        <div style={{ fontSize: 24, color: "#94a3b8" }}>
+          Next.js / React / TypeScript / Cloudflare Workers / PostgreSQL
+        </div>
       </div>
     ),
     size,

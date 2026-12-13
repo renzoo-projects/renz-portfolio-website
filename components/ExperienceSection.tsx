@@ -32,12 +32,12 @@ export function ExperienceSection() {
                 className="reveal-item group border-t border-white/10 last:border-b"
                 style={index(i)}
               >
-                <div className="grid gap-4 py-8 transition-colors lg:grid-cols-12 lg:gap-8 lg:group-hover:bg-white/[0.02]">
-                  <p className="label lg:col-span-2 lg:pt-1 group-hover:text-sky-300">
+                <div className="grid gap-4 py-8 transition-colors lg:grid-cols-12 lg:gap-x-10 lg:group-hover:bg-white/[0.02]">
+                  <p className="label lg:col-span-3 lg:pt-1 group-hover:text-sky-300">
                     {experience.period}
                   </p>
 
-                <div className="lg:col-span-7">
+                <div className="lg:col-span-6">
                   <h3 className="text-base font-medium text-white">
                     {experience.title}
                   </h3>

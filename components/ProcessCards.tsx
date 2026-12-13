@@ -46,7 +46,7 @@ export function ProcessCards() {
         />
 
         <Reveal variant="group" className="mt-12">
-          <ol className="stagger-cards grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
               <li
                 key={step.label}

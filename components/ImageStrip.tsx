@@ -74,13 +74,11 @@ export function ImageStrip({ items }: ImageStripProps) {
         ref={trackRef}
         className="strip-track items-start gap-4 px-6 sm:px-10 lg:px-16"
       >
-        {items.map((project, i) => (
+        {items.map((project) => (
           <Link
             key={project.slug}
             href={`/projects#${project.slug}`}
-            className={`group block shrink-0${
-              i % 2 === 1 ? " mt-10" : ""
-            }`}
+            className="group block shrink-0"
           >
             <div className="parallax overflow-hidden rounded border border-white/10">
               <Image

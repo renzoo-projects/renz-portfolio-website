@@ -60,18 +60,23 @@ export function ContactSection() {
       className="relative scroll-mt-20 border-t border-white/10 px-6 py-20 sm:px-10 sm:py-28 lg:px-16"
     >
       <div className="mx-auto max-w-6xl">
-        <Reveal>
-          <TagPill>Contact</TagPill>
+        <Reveal className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-3 lg:pt-3">
+            <TagPill>Contact</TagPill>
+          </div>
 
-          <h2 className="display mt-6 text-[clamp(2rem,5vw,4rem)] font-bold uppercase">
+          <div className="lg:col-span-9">
+          <h2 className="display text-[clamp(2rem,5vw,4rem)] font-bold uppercase">
             <span className="text-white">Let&apos;s work </span>
             <span className="text-slate-500">together</span>
           </h2>
 
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-400">
-            Open to full-time roles and freelance projects. The quickest way to
-            reach me is a message on any of the links below.
+            Open to software engineering roles, freelance builds, and product
+            collaborations. The quickest way to reach me is through any of the
+            links below.
           </p>
+          </div>
         </Reveal>
 
         <Reveal variant="group" className="mt-12">

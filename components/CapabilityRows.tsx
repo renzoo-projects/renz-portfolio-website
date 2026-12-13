@@ -34,8 +34,8 @@ const capabilities = [
     title: "Systems & tooling",
     description:
       "Offline-first storage, automated tests, and deploys that don't surprise you the morning after.",
-    items: ["Tauri", "SQLite", "Docker", "Playwright", "WebAssembly"],
-    project: projectBySlug("point-of-sale-system"),
+    items: ["Cloudflare Workers", "IndexedDB", "Docker", "Playwright", "WebAssembly"],
+    project: projectBySlug("arroz-pos"),
   },
 ];
 
@@ -65,12 +65,12 @@ export function CapabilityRows() {
                 className="reveal-item group border-t border-white/10 last:border-b"
                 style={index(i)}
               >
-                <article className="grid items-start gap-6 py-10 lg:grid-cols-12 lg:gap-10">
-                  <p className="label lg:col-span-2 lg:pt-2 group-hover:text-sky-300">
+                <article className="grid items-start gap-6 py-10 lg:grid-cols-12 lg:gap-x-10">
+                  <p className="label lg:col-span-3 lg:pt-2 group-hover:text-sky-300">
                     {capability.number}
                   </p>
 
-                  <div className="lg:col-span-5">
+                  <div className="lg:col-span-4">
                     <h3 className="display text-[clamp(1.5rem,3vw,2.4rem)] font-semibold uppercase text-white transition-colors group-hover:text-sky-300">
                       {capability.title}
                     </h3>

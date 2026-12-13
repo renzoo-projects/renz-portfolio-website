@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { TagPill } from "./TagPill";
-import { toolkit } from "@/lib/toolkit";
 
 const index = (i: number) => ({ "--i": i }) as CSSProperties;
 
@@ -13,10 +12,12 @@ export function AboutSection() {
       className="relative scroll-mt-20 border-t border-white/10 px-6 py-20 sm:px-10 sm:py-28 lg:px-16"
     >
       <div className="mx-auto max-w-6xl">
-        <Reveal>
-          <TagPill>About</TagPill>
+        <Reveal className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-3 lg:pt-2">
+            <TagPill>About</TagPill>
+          </div>
 
-          <h2 className="display mt-6 max-w-3xl text-[clamp(1.6rem,3.2vw,2.75rem)] font-semibold">
+          <h2 className="display max-w-3xl text-[clamp(1.6rem,3.2vw,2.75rem)] font-semibold lg:col-span-9">
             <span className="text-white">Practical systems, </span>
             <span className="text-slate-500">built to be used</span>
           </h2>
@@ -24,12 +25,13 @@ export function AboutSection() {
 
         <Reveal
           variant="group"
-          className="mt-12 grid gap-10 lg:grid-cols-12"
+          className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-x-10"
         >
-          <div className="space-y-5 text-sm leading-relaxed text-slate-300 sm:text-base lg:col-span-7">
+          <div className="space-y-5 text-sm leading-relaxed text-slate-300 sm:text-base lg:col-span-5 lg:col-start-4">
             <p className="reveal-item" style={index(0)}>
-              I&apos;m Renz Rendel De Arroz. I build full-stack web and mobile
-              applications that solve real problems.
+              I&apos;m Renz Rendel De Arroz, Founder &amp; Lead Engineer of ARROZ IT
+              Solutions. I build full-stack web and mobile applications that
+              solve real problems.
             </p>
             <p className="reveal-item" style={index(1)}>
               I focus on systems that are practical, reliable, and easy to use.
@@ -42,31 +44,39 @@ export function AboutSection() {
             </p>
           </div>
 
-          <div className="space-y-3 lg:col-span-5">
+          <div className="space-y-3 lg:col-span-4">
             <div className="surface hover-lift reveal-item p-5" style={index(3)}>
-              <p className="label">Focus</p>
-              <p className="mt-3 text-sm text-white">
-                Systems that are practical, reliable, and easy to use.
+              <p className="label">Current role</p>
+              <p className="mt-2.5 text-sm font-medium text-white">
+                Founder &amp; Lead Engineer, ARROZ IT Solutions
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                Building{" "}
+                <a
+                  href="https://arrozpos.com/"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="text-sky-300 underline decoration-sky-400/40 underline-offset-4 hover:decoration-sky-300"
+                >
+                  ARROZ POS
+                </a>{" "}
+                for cafés, restaurants, and retail shops in Iloilo City.
               </p>
             </div>
 
             <div className="surface hover-lift reveal-item p-5" style={index(4)}>
-              <p className="label">Toolkit</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {toolkit.map((tech) => (
-                  <li
-                    key={tech}
-                    className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-slate-300"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+              <p className="label">Based in</p>
+              <p className="mt-2.5 text-sm text-white">
+                Iloilo City, Philippines
+              </p>
+              <p className="mt-1 text-xs text-slate-400">
+                Available for remote &amp; on-site collaboration
+              </p>
             </div>
 
             <div className="surface hover-lift reveal-item p-5" style={index(5)}>
               <p className="label">Status</p>
-              <div className="mt-3 flex items-center justify-between gap-4">
+              <div className="mt-2.5 flex items-center justify-between gap-4">
                 <p className="text-sm text-sky-300">
                   <span className="mr-2 inline-block size-1.5 animate-pulse rounded-full bg-sky-300 align-middle motion-reduce:animate-none" />
                   Open to work

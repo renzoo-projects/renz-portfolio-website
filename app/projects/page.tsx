@@ -4,7 +4,7 @@ import { ProjectsArchive } from "@/components/ProjectsArchive";
 
 const title = "Projects";
 const description =
-  "Selected full-stack and application development projects by Renz Rendel De Arroz, including a cafe point-of-sale system, Cogssy, and PondStat.";
+  "Selected full-stack and application development projects by Renz Rendel De Arroz, including ARROZ POS, Cogssy, and PondStat.";
 
 export const metadata: Metadata = {
   title,

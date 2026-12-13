@@ -49,7 +49,6 @@ Success means:
 | Per-word blurred manifesto headline | `BlurText`: words sharpen left-to-right as the block enters |
 | Numbered service rows (`001`) | `CapabilityRows`: three capability clusters drawn from real project stacks |
 | Alternating-height process cards | `ProcessCards`: four steps at two heights (`stagger-cards`) |
-| FAQ with sticky heading | `FaqSection`: native `<details>` accordion beside the heading |
 | Light contact section with label/value grid | Dark label/value grid of real links (LinkedIn, GitHub, Facebook, Instagram, Résumé) |
 | Footer with giant wordmark | Giant two-line `RENZ RENDEL / DE ARROZ` wordmark above a black copyright bar |
 | Orange palette | Black surfaces, `sky-300`/`sky-400` accent |
@@ -77,8 +76,7 @@ and `Magnetic` (pointer tracking).
 | `WorkSection` | server | `WorkCard` grid from `featuredProjects`, archive button |
 | `WorkCard` | server | Single project card (image, index, meta, tags, link) |
 | `ProcessCards` | server | Four process steps in alternating-height cards |
-| `Marquee` | server | Auto-scrolling toolkit band built from real data |
-| `FaqSection` | server | `<details>` accordion with real Q&A beside the heading |
+| `ToolkitGrid` | server | Responsive grid of tool cards with brand marks |
 | `ContactSection` | server | Display headline + label/value link grid |
 | `SiteFooter` | server | Statement, nav/profile columns, giant wordmark, black bar |
 | `SectionHeading` | server | Pill + display headline + optional count |
@@ -93,12 +91,18 @@ and `Magnetic` (pointer tracking).
 - `lib/projects.ts`, `lib/experiences.ts`: unchanged content. Derived counts
   (`EXPERIENCE (02)`, `WORK (05)`, `ARCHIVE (06)`) are computed from the arrays,
   never hardcoded.
-- `lib/toolkit.ts`: deduplicated union of experience techs and project tags,
-  capped at 12, shared by the marquee and the About toolkit card.
+- `lib/toolkit.ts`: 23 unique tools — the original twelve (ClickUp, Next.js,
+  PostgreSQL, Vercel, React, Tailwind CSS, Playwright, WordPress, HTML,
+  JavaScript, CSS, Tauri) plus the twelve added later (Vue, Laravel, Docker,
+  SQLite, Flutter, Firebase, Neon DB, Supabase, Claude Code, Codex, OpenCode —
+  Tauri was already present, so it is not duplicated). Each has a one-line
+  description and (where available) a `simple-icons` brand mark. Playwright and
+  Codex have no Simple Icons entry and fall back to generic lucide glyphs. This
+  list drives `ToolkitGrid` only.
 - `lib/site.ts`: add an optional `email` field. Because no address was
   supplied, it stays unset and the contact grid renders LinkedIn and Résumé
   cells instead. Setting `site.email` later adds an Email cell, an Email line in
-  the footer, and rewrites the FAQ contact answer with no other code changes.
+  and the footer, with no other code changes.
 - `site.socials` supplies contact links, footer columns, and nav drawer socials.
 - `CapabilityRows` looks its images up by project slug, so an unknown slug
   fails the build instead of rendering an empty frame.
@@ -106,7 +110,7 @@ and `Magnetic` (pointer tracking).
 ### Route structure
 
 - `/` — hero, image strip, manifesto, about, capabilities, experience, work,
-  process, marquee, FAQ, contact, footer.
+  process, toolkit grid, contact, footer.
 - `/projects` — nav, page header, hairline project rows, footer.
 - Existing `sitemap.ts`, `robots.ts`, `manifest.ts`, `opengraph-image.tsx`,
   `twitter-image.tsx` are untouched.
@@ -213,9 +217,8 @@ derived from the About copy; every word sharpens in sequence on entry.
 from existing copy. Two columns at `lg`:
 
 - Left (7/12): the three existing paragraphs, unchanged.
-- Right (5/12): three `surface` cards — **Focus**, **Toolkit** (shared
-  `lib/toolkit` list as hairline chips), **Status** (`Open to work`, résumé
-  link).
+- Right (5/12): two `surface` cards — **Focus** and **Status** (`Open to work`,
+  résumé link). The toolkit list lives in its own section below Process.
 
 ### 6. Capabilities
 
@@ -260,35 +263,39 @@ Understand, Architect, Build, Ship. Each card is a `surface` with a two-digit
 index, a sky icon, the step name and one short paragraph. At `lg` every second
 card drops 3.5rem, reproducing the reference's alternating heights.
 
-### 10. Marquee
+### 10. Toolkit grid
 
-Auto-scrolling band of real toolkit items between Process and FAQ, paused on
-hover, edge-masked.
+`id="tools"`. Between Process and Contact. `SectionHeading` label `WHAT I WORK WITH`
+with the 23-item count. Cards are split into five labelled groups — Frameworks
+(06), Web fundamentals (03), Data & backend (05), Tools & platform (06), AI
+assistants (03) — each with a hairline heading row and its own count, driven by
+`toolGroups` from `lib/toolkit.ts`. Each group is a responsive card grid — 1
+column on mobile, 2 at `sm`, 4 at `lg`, 5 at `xl`; each group reveals on its own
+scroll. Every card is a `surface` with alternating faint
+white fills (like the reference's white/grey checker), a 40px tile holding the
+brand mark in its official color (dark marks are lifted to slate so they stay
+visible on black), the tool name and a two-line description. Playwright and
+Codex fall back to lucide glyphs. Cards stagger in through `Reveal variant="group"` with
+`--i`, and the existing hover border/lift applies. Replaces the former
+auto-scrolling marquee; no runtime motion dependencies were added.
 
-### 11. FAQ
-
-`id="faq"`. `✳ FAQ` and a two-tone `COMMON / QUESTIONS` heading in the left
-column; five native `<details>` rows on the right. The `+` rotates 45° when
-open. Answers cover what is built, the stack, availability, working in an
-existing codebase, and how to get in touch — all from real material.
-
-### 12. Contact
+### 11. Contact
 
 `id="contact"`. Mixed-weight display `LET'S WORK / TOGETHER`, one supporting
 sentence. Label/value grid, 2 columns at `sm`, 5 at `lg`; each cell is a link
 with `label` above and value below, hover turns sky. Cells come from `site` in
 order: Email (only when set), GitHub, LinkedIn, Facebook, Instagram, Résumé.
 
-### 13. Footer
+### 12. Footer
 
 Hairline top. Statement column, then `NAVIGATION` and `ELSEWHERE` link columns
 (both work from `/` and `/projects`); `NAVIGATION` lists About, Experience,
-Work, Archive, Process, FAQ, Contact. Giant two-line `RENZ RENDEL / DE ARROZ`
+Work, Archive, Process, Contact. Giant two-line `RENZ RENDEL / DE ARROZ`
 wordmark clipped at the bottom edge, then a black bar with
 `© 2026 · Built with Next.js`, social icons with `aria-label`s, and
 `Back to top ↑`.
 
-### 14. `/projects` archive
+### 13. `/projects` archive
 
 Header: `✳ ARCHIVE`, `FULL ARCHIVE (06)`, one-line description. Two labelled
 sections, `CLIENT PROJECTS (01)` then `PERSONAL PROJECTS (05)`, newest first
@@ -325,8 +332,9 @@ effect animates transform, opacity or filter only.
 - **Fail-safe gating.** Every hidden state is scoped to `html.js`, set by an
   inline head script only when motion is allowed. Without JavaScript, or under
   reduced motion, all content renders visible and sharp.
-- **Ambient motion.** The toolkit marquee; a 1px nav scroll-progress line; a
-  masked digit roll on section counters.
+- **Ambient motion.** A 1px nav scroll-progress line and a masked digit roll
+  on section counters. The toolkit section uses the standard staggered reveal
+  instead of an infinite animation.
 - **Hover.** `hover-lift` raises cards 2px, `image-pan` pans and scales
   thumbnails, `link-sweep` draws an underline, `Magnetic` pulls discrete arrow
   buttons a few pixels toward the pointer.
@@ -337,7 +345,7 @@ effect animates transform, opacity or filter only.
   removed. `Magnetic` still nudges discrete arrow buttons toward the pointer.
 - Everything sits inside `@media (prefers-reduced-motion: no-preference)`;
   reduced motion explicitly resets `.reveal`, `.reveal-item`, `.blur-word`,
-  `.digit-inner`, the marquee, and the strip transform.
+  `.digit-inner` and the strip transform.
 
 ## Accessibility
 
@@ -353,8 +361,6 @@ effect animates transform, opacity or filter only.
   `Escape` close, focus trap, scroll lock.
 - `BlurText` exposes one `sr-only` sentence and marks the animated word spans
   `aria-hidden`, so screen readers never hear fragmented words.
-- FAQ uses native `<details>`/`<summary>`: keyboard-operable and announced
-  without extra ARIA.
 - Images use descriptive alt text (`${title} screenshot`); the monogram tile is
   decorative.
 - Color contrast: body text `slate-300` on black (≈10:1); labels use
@@ -379,10 +385,9 @@ effect animates transform, opacity or filter only.
 4. Image strip transform advances from ~0 to its overflow width across scroll.
 5. `.parallax img` reports `animation-name: parallax-img` with a `view()`
    timeline; even process cards sit 56px lower than odd ones.
-6. FAQ `<details>` opens and its answer is visible.
-7. `prefers-reduced-motion: reduce`: no `js` class, all reveals/items/words
-   visible and sharp, marquee and strip animation off, no parallax animation.
-8. Archive anchors (`/projects#point-of-sale-system`) still resolve.
+6. `prefers-reduced-motion: reduce`: no `js` class, all reveals/items/words
+   visible and sharp, strip animation off, no parallax animation.
+7. Archive anchors (`/projects#point-of-sale-system`) still resolve.
 
 ## Risks
 
