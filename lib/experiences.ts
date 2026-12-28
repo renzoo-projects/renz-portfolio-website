@@ -14,7 +14,7 @@ export const experiences: Experience[] = [
     organization: "ARROZ IT Solutions",
     href: "https://arrozpos.com/",
     description:
-      "Founded and lead ARROZ IT Solutions, building ARROZ POS—a point-of-sale and inventory platform helping cafés, restaurants, and local shops across Iloilo City run daily operations with ease. Designed to keep selling even without internet, it brings checkout, kitchen orders, stock tracking, and owner reports together in one system. Lead product direction, development, hardware setup, and hands-on customer onboarding.",
+      "Founded the company and lead development of ARROZ POS, a multi-branch point-of-sale and inventory platform that three Iloilo cafés use daily. Built it offline-first so registers keep selling without internet, replaced manual stock encoding with AI receipt scanning and recipe-based deductions, and protect sales, stock, and sync logic with 1,700+ automated tests. Also lead product direction, hardware setup, and customer onboarding.",
     techs: [
       "Next.js",
       "React",
@@ -32,7 +32,7 @@ export const experiences: Experience[] = [
     organization: "Prometheus Enterprises",
     href: "https://prometheus.ph/",
     description:
-      "Improved software quality by thoroughly testing features, identifying issues, and validating fixes before release. Contributed to a client project by analyzing the existing codebase, implementing backend tasks, and establishing automated testing.",
+      "Implemented backend tasks in an existing Next.js and PostgreSQL client codebase, and set up its automated testing with Playwright. Tested features before release, reported defects, and verified fixes.",
     techs: ["ClickUp", "Next.js", "PostgreSQL", "Vercel", "React", "Tailwind CSS", "Playwright"],
   },
   {
@@ -41,7 +41,7 @@ export const experiences: Experience[] = [
     organization: "Simcoe Employment",
     href: "https://simcoeemployment.com/",
     description:
-      "Developed, maintained, and audited 6 WordPress websites, managed DNS record transfers between domains, and configured email DNS settings including MX, SPF, and related records. Improved site performance to 99–100 PageSpeed Insights scores.",
+      "Raised site performance to 99–100 PageSpeed Insights scores. Maintained 6 WordPress sites, covering hosting, backups, plugin testing, and security checks, and managed DNS transfers and email records, including MX and SPF.",
     techs: ["WordPress", "HTML", "JavaScript", "CSS"],
   },
 ];

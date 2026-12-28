@@ -46,7 +46,7 @@ export const projects: Project[] = [
     title: "Cogssy",
     slug: "cogssy",
     description:
-      "A COGS calculator for makers and small businesses. Define ingredients with unit conversion, add overheads, compose products, and get a target selling price from your desired margin.",
+      "A pricing tool for makers and small businesses. It turns ingredient costs, unit conversions, and overheads into a target selling price, with live margin updates.",
     year: "2026",
     category: "personal",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
@@ -58,7 +58,7 @@ export const projects: Project[] = [
     title: "Laundry Management System",
     slug: "laundry-management-system",
     description:
-      "A web application that helps small laundry businesses manage orders, track customers, and streamline daily operations.",
+      "A team-built web application in PHP and MySQL that helps small laundry businesses manage orders and track customers.",
     year: "2026",
     category: "personal",
     tags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
@@ -70,7 +70,7 @@ export const projects: Project[] = [
     title: "PondStat",
     slug: "pondstat",
     description:
-      "A monitoring tool built to help UPV Fisheries students record pond conditions, track growth, monitor water quality, and analyze pond data.",
+      "A team-built pond monitoring app for UPV Fisheries students. I built the login and sign-up screens and three-replicate water-quality recording.",
     year: "2025",
     category: "personal",
     tags: ["Flutter", "Dart", "Firebase"],
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     title: "Pathfinding Visualizer",
     slug: "pathfinding-visualizer",
     description:
-      "A web application for visualizing and understanding various pathfinding algorithms in real-time, compiled with WebAssembly.",
+      "An interactive visualizer in C and WebAssembly for A*, Dijkstra, BFS, DFS, and other pathfinding algorithms.",
     year: "2024",
     category: "personal",
     tags: ["WASM", "C", "HTML", "CSS", "JavaScript"],
