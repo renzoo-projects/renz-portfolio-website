@@ -25,7 +25,7 @@ export const projects: Project[] = [
     title: "ARROZ POS",
     slug: "arroz-pos",
     description:
-      "An offline-first point-of-sale and back-office platform I founded for cafés, restaurants, retail stores, and service businesses. Ships three installable apps from one codebase—register, kitchen display, and owner manager—with AI supplier receipt scanning, recipe-based inventory, multi-branch reports, and cloud sync.",
+      "A point-of-sale platform I founded that lets shop owners track live sales, staff, and stock from their phone, for one shop or many branches. It keeps selling without internet, deducts ingredients with every sale, and reads supplier receipts with AI. One codebase ships three apps: register, kitchen display, and owner manager.",
     year: "2026",
     category: "startup",
     tags: [
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     title: "renzdearroz.com",
     slug: "personal-portfolio-website",
     description:
-      "A personal portfolio website built with Next.js, showcasing projects and experiences. Designed inspired by the aesthetics of Brittany Chiang's portfolio website.",
+      "This website. First built in 2024 and redesigned in 2026 with an editorial layout, motion that respects reduced-motion settings, and structured data for search.",
     year: "2024",
     category: "personal",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],

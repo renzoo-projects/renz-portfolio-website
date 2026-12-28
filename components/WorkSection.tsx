@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ArrozProof } from "./ArrozProof";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 import { WorkCard } from "./WorkCard";
@@ -56,6 +57,9 @@ export function WorkSection() {
                   />
                 </div>
               ))}
+              <div className="reveal-item" style={index(featuredStartup.length + 1)}>
+                <ArrozProof />
+              </div>
             </div>
           </div>
 

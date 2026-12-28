@@ -41,7 +41,7 @@ export const experiences: Experience[] = [
     organization: "Simcoe Employment",
     href: "https://simcoeemployment.com/",
     description:
-      "Developed, maintained, and audited 6 WordPress websites, managed DNS record transfers between domains, and configured email DNS settings including MX, SPF, and related records.",
+      "Developed, maintained, and audited 6 WordPress websites, managed DNS record transfers between domains, and configured email DNS settings including MX, SPF, and related records. Improved site performance to 99–100 PageSpeed Insights scores.",
     techs: ["WordPress", "HTML", "JavaScript", "CSS"],
   },
 ];

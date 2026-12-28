@@ -80,7 +80,7 @@ export function ContactSection() {
         </Reveal>
 
         <Reveal variant="group" className="mt-12">
-          <ul className="grid grid-cols-1 border-t border-white/10 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="grid grid-cols-1 border-t border-white/10 sm:grid-cols-2 lg:grid-cols-3">
             {cells.map((cell, i) => (
               <li
                 key={cell.label}

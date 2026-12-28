@@ -6,7 +6,7 @@ export const site = {
   description:
     "Renz Rendel De Arroz builds reliable, full-stack web and mobile applications that solve real problems.",
   url: siteUrl,
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "renzdearroz@gmail.com",
   socials: {
     github: "https://github.com/renzoupv",
     linkedin: "https://www.linkedin.com/in/renz-rendel-de-arroz-3026113a1/",

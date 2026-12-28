@@ -34,9 +34,6 @@ export function AboutSection() {
               solve real problems.
             </p>
             <p className="reveal-item" style={index(1)}>
-              I focus on systems that are practical, reliable, and easy to use.
-            </p>
-            <p className="reveal-item" style={index(2)}>
               I learn best by building. I enjoy understanding how systems work
               behind the scenes, from interfaces and databases to application
               logic. My goal is to create products that are useful, scalable, and
@@ -45,7 +42,7 @@ export function AboutSection() {
           </div>
 
           <div className="space-y-3 lg:col-span-4">
-            <div className="surface hover-lift reveal-item p-5" style={index(3)}>
+            <div className="surface hover-lift reveal-item p-5" style={index(2)}>
               <p className="label">Current role</p>
               <p className="mt-2.5 text-sm font-medium text-white">
                 Founder &amp; Lead Engineer, ARROZ IT Solutions
@@ -64,13 +61,21 @@ export function AboutSection() {
               </p>
             </div>
 
-            <div className="surface hover-lift reveal-item p-5" style={index(4)}>
+            <div className="surface hover-lift reveal-item p-5" style={index(3)}>
               <p className="label">Based in</p>
               <p className="mt-2.5 text-sm text-white">
                 Iloilo City, Philippines
               </p>
               <p className="mt-1 text-xs text-slate-400">
                 Available for remote &amp; on-site collaboration
+              </p>
+            </div>
+
+            <div className="surface hover-lift reveal-item p-5" style={index(4)}>
+              <p className="label">Education</p>
+              <p className="mt-2.5 text-sm text-white">BS Computer Science</p>
+              <p className="mt-1 text-xs text-slate-400">
+                University of the Philippines Visayas, 2023–2027
               </p>
             </div>
 
